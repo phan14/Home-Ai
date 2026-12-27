@@ -63,7 +63,8 @@ export default {
    const body=await r.json().catch(()=>null);
    if(!r.ok){
     const detail=body?.error?.code||body?.error?.type;
-    if(detail==='customer_verification_required'||r.status===402)return fail('verification',503);
+    if(detail==='customer_verification_required')return fail('verification',503);
+    if(r.status===402)return fail('quota',503);
     if(r.status===429)return fail('busy',429);
     if([401,403].includes(r.status))return fail('authorization',503);
     return fail('provider',503);

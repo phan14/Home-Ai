@@ -18,7 +18,7 @@ for(const file of ['floor.js','office.js','staff.js','canvas-renderer.js','vendo
  await writeFile('web/v30/'+file,src.replaceAll("from 'three'","from '/v30/vendor/three.module.min.js'").replaceAll("from '/vendor/","from '/v30/vendor/").replaceAll("from '/canvas-renderer","from '/v30/canvas-renderer"));
 }
 await writeFile('web/team.js','export const agents='+JSON.stringify(agents)+';\n');
-for(const file of ['entry.js','talk.js','advice.js','entry.css','index.html','mark.svg']){
+for(const file of ['entry.js','talk.js','advice.js','device-worker.js','entry.css','index.html','mark.svg']){
  const text=await readFile('vercel-ui/'+file,'utf8');
  await writeFile('web/'+file,text.replaceAll('OFFICE_URL/',destination));
 }

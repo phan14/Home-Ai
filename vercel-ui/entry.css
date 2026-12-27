@@ -85,3 +85,17 @@ body:has(#talk[open]){overflow:hidden}
  #talk{height:100dvh;border-radius:0}#suggest,.talkFace{display:none}.talkHead{padding:6px 14px}
  #message{padding:4px 8px;margin:6px 10px}#say{height:36px}.talkFooter{padding:2px 12px 6px}
 }
+#approval .choose,#approval .copyChoice,#engineStatus{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#approval .choose b{font-size:16px}
+#approval #revise,#approval #toClipboard,#engineStatus button{min-height:32px;padding:3px 0;color:#185347;font-size:14px;font-weight:600}
+#approval #useDevice,#approval #askAI{width:100%}
+#approval .copyChoice{margin:8px 0;flex-wrap:wrap}
+.copyChoice a,#approval #toClipboard,.talkBubble a{font-weight:600;font-size:14px;color:#195447;text-decoration:underline;text-underline-offset:3px}
+#cloudChoice{border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:#425b51}
+#cloudChoice summary{cursor:pointer}
+#engineStatus{padding:6px 18px;font-size:14px;background:#ebf4ee}
+#engineStatus span{line-height:1.45}
+#engineStatus button{white-space:nowrap}
+#approval{max-height:60%}
+#newChat:focus-visible,#talk button:focus-visible{outline:2px solid #197d6b}
+@media(max-height:540px){#approval{max-height:56%}}

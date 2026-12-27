@@ -1,4 +1,4 @@
-import {initTalk} from './talk.js';
+import {initTalk} from './talk.js?v=2';
 import {agents} from './team.js';
 import {rooms,desks} from './v30/floor.js?v=22';
 const $=id=>document.getElementById(id);

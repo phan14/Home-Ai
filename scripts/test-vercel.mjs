@@ -66,7 +66,8 @@ for(const agent of agents){
  assert(hi.text.includes(agent.name));
  assert.equal(localAnswer(agent,guides[agent.id][1]).kind,'local');
  assert.equal(localAnswer(agent,'Trạng thái DN12?').kind,'private');
- assert.equal(localAnswer(agent,'Gợi ý cách xử lý vải co khi giặt'),null);
+ assert.equal(localAnswer(agent,'Gợi ý cách xử lý vải co khi giặt').kind,'local');
+ assert.equal(localAnswer(agent,'Gợi ý hai màu để phối với áo xanh dương'),null);
 }
 assert.match(localAnswer(amap.production,'600 áo trong 3 ngày').text,/200 sản phẩm/);
 assert.match(localAnswer(amap.production,'Còn 4 ngày?', '600 áo trong 3 ngày').text,/150 sản phẩm/);
@@ -107,7 +108,7 @@ try{
  charge='0.0001';assert.equal((await (await run()).json()).error,'pricing');assert.equal(calls,1);
  charge='0';assert.equal((await (await run()).json()).reply,'Cần kiểm tra cổ và vai.');assert.equal(calls,3);
  providerStatus=402;
- assert.deepEqual(await (await run()).json(),{error:'verification'});
+ assert.deepEqual(await (await run()).json(),{error:'quota'});
  providerStatus=429;
  assert.deepEqual(await (await run()).json(),{error:'busy'});
 }finally{
@@ -115,3 +116,18 @@ try{
  if(wasVercel===undefined)delete process.env.VERCEL;else process.env.VERCEL=wasVercel;
 }
 console.log('Vercel chat: all staff, privacy routing, arithmetic, explicit consent, origin checks, free-only pricing and gateway errors passed.');
+
+const localWorker=await readFile('web/device-worker.js','utf8');
+assert.match(localWorker,/Qwen3-0.6B-ONNX/);
+assert.doesNotMatch(localWorker,/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|OPENAI_API|\/api\//);
+assert.equal(localAnswer(amap.production,'600 áo và 400 quần trong 2 ngày'),null);
+assert.equal(localAnswer(amap.production,'600 áo trong 1,5 ngày'),null);
+assert.equal(localAnswer(amap.production,'Tính thử 90 áo trong 3 ngày, đã giao 30 áo'),null);
+assert.match(localAnswer(amap.quality,'Đường may vai áo thun bị nhăn, nên kiểm tra gì trước?').text,/độ căng chỉ/);
+assert.match(markup,/660 MB/);
+assert.match(markup,/https:\/\/chatgpt\.com\/"/);
+assert.doesNotMatch(markup,/chatgpt\.com\/\?/);
+const config=JSON.parse(await readFile('vercel.json','utf8'));
+assert(config.headers.some(h=>h.source==='/device-worker.js'&&h.headers[0].value.includes('wasm-unsafe-eval')));
+assert(!config.headers[0].headers.some(h=>h.value.includes('jsdelivr')));
+console.log('Local AI: optional worker, guarded input, simple planning, production help and private transfer checks passed.');

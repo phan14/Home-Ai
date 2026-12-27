@@ -23,7 +23,7 @@ export const fold=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[đĐ]/g
 // Keep identifiable records and requests for live actions off the public chat.
 export function privateOnly(s){
  const t=fold(s);
- return /@|https?:|www\.|(?:\d[\s.()+-]*){9}|\b(?:dn|don hang|ma don|ma khach|lsx|dh|hd|sku|job|phieu)\s*[:#./_-]?\s*\d|\b(?:erp|crm|google sheets?|mat khau|password|otp|api key|token|lien he khach|tai khoan ngan hang|so dien thoai|so tai khoan|dia chi|cccd|ma so thue|sdt|zalo|email khach|ten khach|giao (?:viec|nhiem vu)|duyet (?:viec|phieu|don)|dang bai ngay|gui (?:mail|email|thu|tin nhan) cho)\b|^(?:\/giao|\/task|\/lenh)\b|\b(?:don (?:nao|nay|gan han|qua han|dang|sap|tre)|bao nhieu don|viec da giao|dang lam gi|tien do (?:don|xuong)|ton kho (?:hien|con|thuc)|cong no (?:hien|cua|khach)|du lieu (?:that|thuc)|doanh thu (?:hom|thang|tuan))\b/.test(t);
+ return /@|https?:|www\.|(?:\d[\s.()+-]*){9}|\b(?:dn|don|don hang|ma don|ma khach|lsx|dh|hd|sku|job|phieu)\s*[:#./_-]?\s*\d|\b(?:erp|crm|google sheets?|ma xac minh|xac nhan thanh toan|khach hang ten|so dien thoai|khach ten|ma khach hang|ma don hang|ma nhan vien|ma hop dong|ma so thue|mat khau|password|otp|api key|token|lien he khach|tai khoan ngan hang|so dien thoai|so tai khoan|dia chi|cccd|ma so thue|sdt|zalo|email khach|ten khach|giao (?:viec|nhiem vu)|duyet (?:viec|phieu|don)|dang bai ngay|gui (?:mail|email|thu|tin nhan) cho)\b|^(?:\/giao|\/task|\/lenh)\b|\b(?:don (?:nao|nay|gan han|qua han|dang|sap|tre)|bao nhieu don|viec da giao|dang lam gi|tien do (?:don|xuong)|ton kho (?:hien|con|thuc)|cong no (?:hien|cua|khach)|du lieu (?:that|thuc)|doanh thu (?:hom|thang|tuan))\b/.test(t);
 }
 const fmt=n=>n.toLocaleString('vi-VN');
 export function localAnswer(agent,message,previous=''){
@@ -31,14 +31,26 @@ export function localAnswer(agent,message,previous=''){
  const t=fold(message).replace(/[.?!, ]+$/g,'');
  if(privateOnly(message))return {kind:'private',text:'Để tra cứu số liệu, giao việc hoặc trao đổi thông tin riêng, anh mở Office riêng và đăng nhập bằng tài khoản chủ xưởng. Nội dung này chưa được chuyển đi.'};
  const reply=text=>({kind:'local',text});
- if(/^(xin chao|chao|alo+|hello|hi+|hey|co do khong|em oi|ban oi)( (em|anh|ban|ai|ad|nhe|nha|oi|giam doc|san xuat|chao|shop))*$/.test(t))return reply('Chào anh! Em là '+agent.name+', phụ trách '+guide[0]+'. Anh có thể hỏi em “'+guide[1]+'” hoặc nhập câu hỏi khác về xưởng may.');
+ if(/^(xin chao|chao|alo+|hello|hi+|hey|co do khong|em oi|ban oi|co ai (?:o )?day (?:ko|k|khong)|(?:em |ban )?nghe (?:ro )?(?:ko|k|khong))( (em|anh|ban|ai|ad|nhe|nha|oi|giam doc|san xuat|chao|shop))*$/.test(t))return reply('Chào anh! Em là '+agent.name+', phụ trách '+guide[0]+'. Anh có thể hỏi em “'+guide[1]+'” hoặc nhập câu hỏi khác về xưởng may.');
  if(/^(cam on|thanks|ok|oke|da hieu)( (em|ban|nhieu|nhe|nha|anh))*$/.test(t))return reply('Dạ, anh cần trao đổi thêm phần nào về '+guide[0]+' cứ nhắn em nhé.');
- if(/^(?:(?:em|ban|anh|ai) )?(?:la ai|ten (?:la )?gi|phu trach gi|co the lam gi|lam (?:duoc )?gi|giup (?:duoc )?gi|cong viec cua (?:em|ban) la gi)$/.test(t))return reply(agent.desc+'\nAnh thử hỏi “'+guide[1]+'” nhé.');
+ if(/^(?:(?:em|ban|anh|ai) )?(?:la ai|ten (?:la )?gi|phu trach gi|co the lam (?:duoc )?(?:nhung )?gi|lam (?:duoc )?(?:nhung )?gi|(?:co the )?giup (?:duoc )?(?:anh |toi )?(?:duoc )?(?:nhung )?gi|cong viec cua (?:em|ban) la gi)$/.test(t))return reply(agent.desc+'\nAnh thử hỏi “'+guide[1]+'” nhé.');
  if(t===fold(guide[1]).replace(/[?!.]+$/,''))return reply(guide[2]);
+ // General techniques only. No live inventory, payroll or delivery claims.
+ if(/\b(?:nhan|dun|nhum|rut chi|bai|luon song)\b/.test(t)&&/duong (?:may|chi)|vai ao|lai ao|ao thun|duong suon|may bi/.test(t))
+  return reply('May thử trên mảnh vải cùng loại, để vải chạy tự nhiên và kiểm tra độ căng chỉ trên, chỉ dưới. Nếu vải thun bị gợn, thử điều chỉnh lực ép chân vịt và bộ cấp vải, mỗi lần chỉ đổi một yếu tố. So lại mẫu sau khi để vải hồi trước khi may cả lô.');
+ if(/bo mui|bo chi|dut chi/.test(t)&&/may|vai|kim|ao/.test(t))return reply('Kiểm tra kim có cong hoặc cùn, loại và cỡ kim có hợp vải không. Tắt máy trước khi thay kim. Xỏ chỉ lại theo hướng dẫn của máy, kiểm tra độ căng rồi may thử trên vải cùng loại.');
+ if(/co rut|vai co (?:lai|sau|khi|nhieu)|do co (?:cua )?vai|vai (?:bi )?co$/.test(t)&&/vai|giat|cat/.test(t))return reply('Đánh dấu và đo mẫu theo cả hai chiều. Giặt, phơi theo cách sử dụng dự kiến, để vải ổn định rồi đo lại. Tỷ lệ co mỗi chiều bằng phần kích thước bị giảm chia cho số đo trước giặt, nhân 100%. Thử lại rập trên mẫu trước khi cắt hàng loạt.');
+ if(/(?:dau ca|bat dau ca|uu tien (?:viec gi|gi truoc)|truoc khi vao ca)/.test(t))return reply(guides.director[2]);
+ if(/(?:can hoi|can biet|can chuan bi|can thu thap).*(?:nhan don|dat may|dat hang|bao gia)|(?:nhan don|dat may|dat hang|bao gia).*can (?:hoi|biet|chuan bi|gi)/.test(t))return reply(guides.orders[2]);
+ if(/(?:kiem tra|ra soat|kiem hang|kiem gi|kiem ao).*(?:dong goi|dong thung)/.test(t))return reply(guides.quality[2]);
+ if(/(?:viet|soan|mau|goi y).*(?:tin nhan|loi chao|chao hang).*(?:shop|thoi trang)/.test(t))return reply(guides.sales[2]);
+ if(/(?:nhac|tin nhan|hoi khach).*duyet mau/.test(t))return reply(guides.care[2]);
+ if(/(?:tinh|do|theo doi).*(?:nang suat chuyen|nang suat may)/.test(t)&&!/[0-9]/.test(t))return reply(guides.hr[2]);
+ if(/(?:cach tinh|gom|thanh phan|cac khoan)/.test(t)&&/gia thanh (?:ao|mot ao|san pham)|chi phi may ao/.test(t)&&!/[0-9]/.test(t))return reply(guides.quotation[2]);
  const amount=(s)=>Number(s.replace(/\./g,''));
  const qty=s=>s.match(/\b(\d{1,3}(?:\.\d{3})+|\d{1,6})\s*(ao|quan|chiec|sp|san pham|bo)\b/);
  const units=qty(t)||(/^(?:con |vay |neu |trong |chia )?\d+ ngay/.test(t)&&qty(fold(previous)));
- if(units&&Number.isSafeInteger(amount(units[1]))&&amount(units[1])>0&&!/\d[,/]\d|\d\s*(?:da may|da giao)|\b(?:da may|da giao|tru di|da lam|nghi|chu nhat|ca dem)\b/.test(t)){
+ if(units&& !/\d+[.,]\d{1,2}\s*(?:ao|quan|ngay|bo)\b|(?:ao|quan|chiec|sp|san pham|bo)\s*(?:va|cong|,|\+|voi|hoac)\s*\d|\d\s*ngay\b.*\d\s*ngay\b/.test(t)&&Number.isSafeInteger(amount(units[1]))&&amount(units[1])>0&&!/\d[,/]\d|\d\s*(?:da may|da giao)|\b(?:da may|da giao|tru di|da lam|nghi|chu nhat|ca dem)\b/.test(t)){
   const n=amount(units[1]),days=Number(t.match(/\b(\d{1,3})\s*ngay\b/)?.[1]);
   if(days>0&&days<=365&&!/\b(coc|gia|vat|gio|chuyen)\b/.test(t)){
    const base=Math.floor(n/days),extra=n%days;
@@ -46,7 +58,7 @@ export function localAnswer(agent,message,previous=''){
   }
   const price=t.match(/\b(?:gia|don gia)\s*(\d{1,3}(?:\.\d{3})+|\d{1,8})\s*(k|d|vnd|dong)?(?=[,\s]|$)/);
   const pct=t.match(/\bcoc\s*(\d{1,3})\s*%/);
-  if(price&&pct&&+pct[1]<=100&&!/\b(vat|thue|chiet khau|giam gia|van chuyen)\b/.test(t)){
+  if(price&&pct&&+pct[1]<=100&&!/gia\s*\d+,\d|\d+\s*%.*\d+\s*%/.test(t)&&!/\b(vat|thue|chiet khau|giam gia|van chuyen)\b/.test(t)){
    const total=n*amount(price[1])*(price[2]==='k'?1000:1),paid=Math.round(total*Number(pct[1])/100);
    if(Number.isSafeInteger(total)&&total>0)return reply('Theo số anh nhập, tổng là '+fmt(total)+' đ. Cọc '+pct[1]+'% là '+fmt(paid)+' đ, sau cọc còn '+fmt(total-paid)+' đ. Chưa xác nhận đã thu tiền.');
   }

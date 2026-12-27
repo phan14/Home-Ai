@@ -7,8 +7,8 @@
  <meta name="theme-color" content="#f7f8f3">
  <title>Arden AI Office · Văn phòng 3D</title>
  <link rel="icon" href="/mark.svg">
- <link rel="stylesheet" href="/entry.css?v=chat1">
- <script type="module" src="/entry.js?v=chat1"></script>
+ <link rel="stylesheet" href="/entry.css?v=chat2">
+ <script type="module" src="/entry.js?v=chat2"></script>
 </head>
 <body>
 <header>
@@ -67,9 +67,23 @@
   <div id="feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Hội thoại" tabindex="0"></div>
   <div id="suggest" aria-label="Gợi ý câu hỏi"></div>
   <div id="approval" hidden>
-   <b>Gửi câu hỏi cho AI?</b>
-   <p>Vercel sẽ chuyển câu này và tối đa 3 lượt hỏi AI gần nhất với nhân viên này cho NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung để cải thiện mô hình. Chỉ gửi câu hỏi chung.</p>
-   <div><button id="revise" type="button">Quay lại</button><button class="primary" type="button" id="askAI">Đồng ý gửi AI</button></div>
+   <div class="choose"><b>Trả lời bằng AI trên máy</b><button id="revise" type="button">Sửa câu hỏi</button></div>
+   <p id="sizeInfo">Tải Qwen từ Hugging Face và bộ chạy từ jsDelivr, khoảng 660 MB lần đầu. Nên dùng Wi-Fi. Câu hỏi được xử lý trên máy. Mô hình nhỏ có thể trả lời sai.</p>
+   <button class="primary" type="button" id="useDevice">Tải và hỏi trên máy</button>
+   <div class="copyChoice">
+    <button type="button" id="toClipboard">Sao chép câu hỏi</button>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT</a>
+   </div>
+   <p id="copyHint" role="status" hidden></p>
+   <details id="cloudChoice">
+    <summary>Hỏi qua Vercel nếu đã xác minh thẻ</summary>
+    <p>Chỉ dùng khi chủ xưởng đã xác minh tài khoản Vercel. Câu hỏi và tối đa 3 lượt trao đổi qua Vercel với nhân viên này được gửi đến NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung. Chỉ gửi câu hỏi chung.</p>
+    <button class="primary" type="button" id="askAI">Đồng ý gửi AI</button>
+   </details>
+  </div>
+  <div id="engineStatus" hidden>
+   <span id="running" role="status"></span>
+   <button type="button" id="stopEngine">Dừng</button>
   </div>
   <form id="message" autocomplete="off">
    <label for="say" class="visuallyHidden">Tin nhắn</label>

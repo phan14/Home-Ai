@@ -8,7 +8,9 @@ Trong Vercel, nhập kho `phan14/Home-Ai` vào đúng nhóm, chọn nhánh `main
 
 Bấm nhân viên trong cảnh 3D hoặc chọn người rồi bấm **Trò chuyện**. Liên kết `#chat/production` mở thẳng cuộc trò chuyện với AI Sản xuất. Mỗi vai trò có lịch sử riêng trong bộ nhớ của trang, xóa khi tải lại. Hỏi nhanh, tính mục tiêu theo ngày và ước tính cọc chạy trên thiết bị.
 
-Với câu hỏi mở, chỉ khi người dùng chọn **Đồng ý gửi AI**, hàm `api/chat.js` mới chuyển câu hỏi và tối đa ba lượt AI gần nhất của cùng vai trò qua Vercel AI Gateway đến NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung để cải thiện mô hình. Chỉ dùng thông tin chung. Máy chủ kiểm tra lại giá, dừng khi không xác nhận được mô hình miễn phí, không dùng mô hình thu phí dự phòng. Vercel xác thực máy chủ bằng OIDC. Không cần nhập khóa API vào web.
+Với câu hỏi mở, chọn **Tải và hỏi trên máy** nếu muốn dùng Qwen 3 trực tiếp trong trình duyệt. Lần đầu tải khoảng 660 MB từ Hugging Face và jsDelivr. Dùng Wi-Fi và thiết bị đủ bộ nhớ. Mô hình chạy trong một Worker riêng, xử lý câu hỏi và tối đa hai lượt hỏi mô hình trên máy của cùng nhân viên. Tốc độ và khả năng lưu bộ nhớ đệm phụ thuộc vào thiết bị. Bấm **Tắt AI trên máy** để giải phóng mô hình. Câu trả lời chỉ để tham khảo. Người dùng có thể chọn **Sao chép câu hỏi** và **Mở ChatGPT** rồi dán để hỏi trong tài khoản hiện có. Nội dung không được gắn vào liên kết.
+
+Phương án tùy chọn khác yêu cầu chủ tài khoản hoàn tất xác minh thanh toán của Vercel. Chỉ khi người dùng chọn **Đồng ý gửi AI** ở phần Vercel, hàm `api/chat.js` mới chuyển câu hỏi và tối đa ba lượt AI gần nhất của cùng vai trò qua Vercel AI Gateway đến NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung để cải thiện mô hình. Chỉ dùng thông tin chung. Máy chủ kiểm tra lại giá, dừng khi không xác nhận được mô hình miễn phí, không dùng mô hình thu phí dự phòng. Vercel xác thực máy chủ bằng OIDC. Không cần nhập khóa API vào web.
 
 Dùng **Tra cứu ERP** hoặc **Giao việc** để mở Office riêng và đăng nhập với tư cách chủ xưởng. Liên kết chỉ chứa thao tác và vai trò. Nhập nội dung riêng tại đó. Mở liên kết không tạo, duyệt hay nghiệm thu nhiệm vụ.
 
