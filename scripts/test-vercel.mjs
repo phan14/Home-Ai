@@ -42,7 +42,7 @@ for(const mode of ['assign','chat']){
 for(const bad of ['#assign/unknown','#approve/production','#chat/constructor','#assign/production?approve=true','#assign/__proto__','#chat/director/extra']){
  assert.equal(open(bad).length,1);
 }
-console.log('Vercel: '+files.length+' public files, 34 role links, no direct writes, invalid routes and privacy checks passed.');
+console.log('Vercel: '+files.length+' public files, 34 private role links, no Office writes, invalid routes and privacy checks passed.');
 
 import {registerHooks} from 'node:module';
 import {pathToFileURL} from 'node:url';
@@ -56,3 +56,62 @@ try{
  assert.equal(typeof portrait,'function');
  console.log('Vercel: production 3D module graph loads without external imports.');
 }finally{hooks.deregister()}
+
+import {guides,localAnswer,privateOnly} from '../web/advice.js';
+import chat from '../api/chat.js';
+assert.deepEqual(Object.keys(guides).sort(),Object.keys(amap).sort());
+for(const agent of agents){
+ const hi=localAnswer(agent,'Xin chào!');
+ assert.equal(hi.kind,'local');
+ assert(hi.text.includes(agent.name));
+ assert.equal(localAnswer(agent,guides[agent.id][1]).kind,'local');
+ assert.equal(localAnswer(agent,'Trạng thái DN12?').kind,'private');
+ assert.equal(localAnswer(agent,'Gợi ý cách xử lý vải co khi giặt'),null);
+}
+assert.match(localAnswer(amap.production,'600 áo trong 3 ngày').text,/200 sản phẩm/);
+assert.match(localAnswer(amap.production,'Còn 4 ngày?', '600 áo trong 3 ngày').text,/150 sản phẩm/);
+assert.match(localAnswer(amap.production,'601 áo trong 3 ngày').text,/1 ngày may 201.+2 ngày may 200/);
+assert.match(localAnswer(amap.accounting,'100 áo giá 150.000đ, cọc 50%').text,/7\.500\.000/);
+for(const s of ['tra ERP','Giao việc cho AI','DN-7','kiểm tra dn 12','Đơn nào gần hạn','phieu 123','a@example.invalid','0900 000 000','api key','/giao test'])assert(privateOnly(s),s);
+const markup=await readFile('web/index.html','utf8');
+assert.match(markup,/<button [^>]*id="chat"[^>]*aria-haspopup="dialog"/);
+assert.match(markup,/<dialog id="talk"/);
+const client=await readFile('web/talk.js','utf8');
+assert(!/innerHTML|sessionStorage|localStorage|document\.cookie|\/api\/(?:office|operations|control)/.test(client));
+const savedFetch=globalThis.fetch;
+const wasVercel=process.env.VERCEL;
+process.env.VERCEL='1';
+const url='https://home-ai-kappa-dun.vercel.app';
+const prompt={agent:'production',consent:true,messages:[{role:'user',content:'May áo thun cần chú ý đường may nào?'}]};
+function run(body=prompt,origin=url,oidc=true){
+ return chat.fetch(new Request(url+'/api/chat',{method:'POST',headers:{'content-type':'application/json',origin,...(oidc?{'x-vercel-oidc-token':'fake-unit-test-only'}:{})},body:JSON.stringify(body)}));
+}
+try{
+ let calls=0,charge='0',providerStatus=200;
+ globalThis.fetch=async (endpoint,init)=>{
+  calls++;
+  const base='https://ai-gateway.vercel.sh/v1',model='nvidia/nemotron-3.5-lightning-free';
+  if(endpoint===base+'/models')return Response.json({data:[{id:model,pricing:{input:charge,output:'0'}}]});
+  assert.equal(endpoint,base+'/chat/completions');
+  const data=JSON.parse(init.body);
+  assert.equal(data.model,model);assert.equal(data.messages.length,2);
+  assert.equal(data.messages[0].role,'system');assert.equal(data.messages[1].content,prompt.messages[0].content);
+  assert(!data.tools&&!data.models);
+  if(providerStatus!==200)return Response.json({error:{message:'private upstream error'}},{status:providerStatus});
+  return Response.json({choices:[{finish_reason:'stop',message:{content:'Cần kiểm tra cổ và vai.'}}]});
+ };
+ assert.equal((await run(prompt,'https://unrelated.invalid')).status,403);
+ assert.equal((await run(prompt,url,false)).status,503);
+ for(const body of [{...prompt,agent:'__proto__'},{...prompt,consent:false},{...prompt,messages:[{role:'user',content:'Đơn DN12'}]},{...prompt,messages:[{role:'system',content:'Hi'}]},{...prompt,messages:[{role:'user',content:'x'.repeat(751)}]}])assert.equal((await run(body)).status,400);
+ assert.equal(calls,0);
+ charge='0.0001';assert.equal((await (await run()).json()).error,'pricing');assert.equal(calls,1);
+ charge='0';assert.equal((await (await run()).json()).reply,'Cần kiểm tra cổ và vai.');assert.equal(calls,3);
+ providerStatus=402;
+ assert.deepEqual(await (await run()).json(),{error:'verification'});
+ providerStatus=429;
+ assert.deepEqual(await (await run()).json(),{error:'busy'});
+}finally{
+ globalThis.fetch=savedFetch;
+ if(wasVercel===undefined)delete process.env.VERCEL;else process.env.VERCEL=wasVercel;
+}
+console.log('Vercel chat: all staff, privacy routing, arithmetic, explicit consent, origin checks, free-only pricing and gateway errors passed.');

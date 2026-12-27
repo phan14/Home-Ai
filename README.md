@@ -6,9 +6,13 @@
 
 Trong Vercel, nhập kho `phan14/Home-Ai` vào đúng nhóm, chọn nhánh `main` và giữ thư mục gốc của kho. Dùng cấu hình có sẵn trong `vercel.json`. Lệnh `npm run build:vercel` tạo trang công khai trong `web/`. Chạy `npm run test:vercel` để kiểm tra.
 
-Văn phòng 3D và danh sách 17 nhân viên chạy trực tiếp trên Vercel. Chọn một người rồi nhấn **Giao nhiệm vụ** hoặc **Trò chuyện** để mở đúng nhân viên trên Office riêng. Chủ xưởng đăng nhập và nhập nội dung tại đó. Liên kết chỉ chứa tên thao tác và vai trò. Mở liên kết không tạo, duyệt hay nghiệm thu nhiệm vụ.
+Bấm nhân viên trong cảnh 3D hoặc chọn người rồi bấm **Trò chuyện**. Liên kết `#chat/production` mở thẳng cuộc trò chuyện với AI Sản xuất. Mỗi vai trò có lịch sử riêng trong bộ nhớ của trang, xóa khi tải lại. Hỏi nhanh, tính mục tiêu theo ngày và ước tính cọc chạy trên thiết bị.
 
-Máy chủ, quyền truy cập, dữ liệu ERP, kết nối ChatGPT và lịch giám sát vẫn dùng chung Office riêng. Thư mục công khai chỉ gồm giao diện 3D, thông tin công việc chung và liên kết mở Office. Không đặt thư mục xuất bản thành `dist/`, thư mục gốc hay thư mục của máy chủ. Nếu triển khai cho một xưởng khác, thay địa chỉ đích trong `scripts/build-vercel.mjs` bằng địa chỉ Office riêng của xưởng đó.
+Với câu hỏi mở, chỉ khi người dùng chọn **Đồng ý gửi AI**, hàm `api/chat.js` mới chuyển câu hỏi và tối đa ba lượt AI gần nhất của cùng vai trò qua Vercel AI Gateway đến NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung để cải thiện mô hình. Chỉ dùng thông tin chung. Máy chủ kiểm tra lại giá, dừng khi không xác nhận được mô hình miễn phí, không dùng mô hình thu phí dự phòng. Vercel xác thực máy chủ bằng OIDC. Không cần nhập khóa API vào web.
+
+Dùng **Tra cứu ERP** hoặc **Giao việc** để mở Office riêng và đăng nhập với tư cách chủ xưởng. Liên kết chỉ chứa thao tác và vai trò. Nhập nội dung riêng tại đó. Mở liên kết không tạo, duyệt hay nghiệm thu nhiệm vụ.
+
+Máy chủ, quyền truy cập, dữ liệu ERP, kết nối ChatGPT và lịch giám sát vẫn dùng chung Office riêng. Thư mục công khai chỉ gồm giao diện 3D, chat chung, thông tin vai trò và liên kết mở Office. Không đặt thư mục xuất bản thành `dist/`, thư mục gốc hay thư mục của máy chủ. Nếu triển khai cho một xưởng khác, thay địa chỉ đích trong `scripts/build-vercel.mjs` bằng địa chỉ Office riêng của xưởng đó.
 
 ## Chạy thử trên máy tính
 

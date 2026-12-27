@@ -1,3 +1,4 @@
+import {initTalk} from './talk.js';
 import {agents} from './team.js';
 import {rooms,desks} from './v30/floor.js?v=22';
 const $=id=>document.getElementById(id);
@@ -20,7 +21,8 @@ function person(id,focus=true){
  $('dept').textContent=a.dept;
  $('desc').textContent=a.desc;
  $('counter').textContent=(roster.indexOf(id)+1)+' / '+roster.length;
- $('chat').href=officeURL+'#chat/'+id;
+ $('privateChat').href=officeURL+'#chat/'+id;
+ $('privateJob').href=officeURL+'#assign/'+id;
  $('assign').href=officeURL+'#assign/'+id;
  $('card').style.setProperty('--tint',room.wall);
  $('card').style.setProperty('--ink',room.color);
@@ -56,6 +58,21 @@ $('reset').onclick=()=>roomView('all');
 $('plus').onclick=()=>model?.zoom(1.21);
 $('minus').onclick=()=>model?.zoom(1/1.21);
 highlight('all');person(selected,false);
+const talk=initTalk();
+function talkWith(id){
+ if(!people.has(id))return;
+ if(id!==selected)person(id);
+ talk.open(people.get(id));
+}
+$('chat').onclick=()=>talkWith(selected);
+function openFromLink(){
+ const match=location.hash.match(/^#chat\/([a-z]+)$/);
+ if(match&&people.has(match[1])&&!$('talk').open){
+  talkWith(match[1]);
+ }
+}
+window.addEventListener('hashchange',openFromLink);
+openFromLink();
 function unavailable(){
  $('hint').textContent='Chọn nhân viên trong danh sách để giao việc.';
  $('stage').classList.add('unavailable');
@@ -63,10 +80,11 @@ function unavailable(){
 try{
  const {createOffice,portrait}=await import('./v30/office.js');
  picture=portrait;
- model=createOffice({container:$('scene'),labels:$('labels'),agents,onSelect:person,onZone:roomView,
+ model=createOffice({container:$('scene'),labels:$('labels'),agents,onSelect:id=>{person(id);talkWith(id)},onZone:roomView,
   onReady:()=>{$('hint').textContent='Chọn phòng hoặc nhân viên · Kéo để xoay'},
   onMovement:mode=>{$('hint').textContent=mode==='enter'?'Nhân viên đang về bàn':'Chọn phòng hoặc nhân viên · Kéo để xoay'},
   onError:unavailable});
  person(selected,false);
+ talk.updatePortrait();
  if(zone!=='all')model?.zone(zone);
 }catch(error){console.error('Office 3D',error.message);unavailable()}

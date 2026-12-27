@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
  <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
  <meta name="robots" content="noindex,nofollow,noarchive">
  <meta name="theme-color" content="#f7f8f3">
  <title>Arden AI Office · Văn phòng 3D</title>
  <link rel="icon" href="/mark.svg">
- <link rel="stylesheet" href="/entry.css">
- <script type="module" src="/entry.js"></script>
+ <link rel="stylesheet" href="/entry.css?v=chat1">
+ <script type="module" src="/entry.js?v=chat1"></script>
 </head>
 <body>
 <header>
@@ -48,12 +48,38 @@
     <h3 id="name"></h3><b id="dept"></b><p id="desc"></p>
    </div>
    <div class="actions">
-    <a id="assign" class="primary" href="OFFICE_URL/#work"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="currentColor"/><path d="m9 14 2 2 4-5"/></svg>Giao nhiệm vụ</a>
-    <a id="chat" href="OFFICE_URL/#overview"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-5H3V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg>Trò chuyện</a>
+    <button type="button" id="chat" aria-haspopup="dialog" class="primary"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-5H3V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg>Trò chuyện</button>
+    <a id="assign" href="OFFICE_URL/#work"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="currentColor"/><path d="m9 14 2 2 4-5"/></svg>Giao nhiệm vụ</a>
    </div>
-   <small>Giao việc và trò chuyện mở trong Office riêng của chủ xưởng.</small>
+   <small>Trò chuyện ngay tại đây. Đăng nhập Office riêng để giao việc hoặc xem đơn hàng.</small>
   </aside>
  </div>
  <noscript>Hãy bật JavaScript để chọn nhân viên hoặc mở Office riêng để làm việc.</noscript>
 </main>
+<dialog id="talk" aria-labelledby="chatTitle">
+ <div class="talkWrap">
+  <div class="talkHead">
+   <div class="talkFace"><img id="chatPic" alt="" hidden><span id="chatInitial"></span></div>
+   <div class="talkInfo"><h2 id="chatTitle"></h2><span id="chatDept"></span></div>
+   <button id="newChat" type="button" title="Làm mới cuộc trò chuyện" aria-label="Cuộc trò chuyện mới" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+   <button id="exitChat" type="button" aria-label="Đóng trò chuyện"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Hội thoại" tabindex="0"></div>
+  <div id="suggest" aria-label="Gợi ý câu hỏi"></div>
+  <div id="approval" hidden>
+   <b>Gửi câu hỏi cho AI?</b>
+   <p>Vercel sẽ chuyển câu này và tối đa 3 lượt hỏi AI gần nhất với nhân viên này cho NVIDIA Nemotron. Nhà cung cấp có thể lưu nội dung để cải thiện mô hình. Chỉ gửi câu hỏi chung.</p>
+   <div><button id="revise" type="button">Quay lại</button><button class="primary" type="button" id="askAI">Đồng ý gửi AI</button></div>
+  </div>
+  <form id="message" autocomplete="off">
+   <label for="say" class="visuallyHidden">Tin nhắn</label>
+   <textarea id="say" maxlength="750" rows="2" placeholder="Nhập tin nhắn…" enterkeyhint="send" autofocus></textarea>
+   <button id="send" type="submit" class="primary">Gửi</button>
+  </form>
+  <div class="talkFooter">
+   <span>Giữ riêng mã đơn và thông tin khách.</span>
+   <div><a id="privateChat" href="OFFICE_URL/#overview" target="_blank" rel="noopener noreferrer">Tra cứu ERP</a><a id="privateJob" href="OFFICE_URL/#work" target="_blank" rel="noopener noreferrer">Giao việc</a></div>
+  </div>
+ </div>
+</dialog>
 </body></html>
