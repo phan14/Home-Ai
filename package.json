@@ -6,7 +6,9 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node scripts/test.mjs",
-    "build:private": "node scripts/build.mjs --private"
+    "build:private": "node scripts/build.mjs --private",
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "test:vercel": "node scripts/build-vercel.mjs && node scripts/test-vercel.mjs"
   },
   "description": "Arden AI Office V30",
   "engines": {

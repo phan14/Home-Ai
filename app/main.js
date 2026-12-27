@@ -335,7 +335,7 @@ function render(){updateStats();renderDetail();renderAgents();renderLogs();if(re
 
 function setView(v){const is3d=v==='3d';if(is3d&&!office&&$('#sceneLoading').dataset.error){toast('Thiết bị chưa hỗ trợ WebGL, hãy dùng danh sách.');return;}$('#stage').hidden=!is3d;office?.suspend(!is3d||page!=='overview');$('#inlineAgents').hidden=is3d;$('#view3d').classList.toggle('selected',is3d);$('#viewList').classList.toggle('selected',!is3d);if(!is3d)showHeadshots();}
 const pages={workshop:'Kế hoạch & giá thành',cockpit:'Trung tâm chủ xưởng',control:'Điều hành xưởng',meet:'Phòng họp AI',overview:'Văn phòng 3D',executive:'Báo cáo tổng hợp',watch:'Giám sát 24/7',dispatch:'Điều phối chuyền may',operations:'Vận hành xưởng',ledger:'Sổ vận hành',workforce:'Nhân sự & tiền công',erp:'Dữ liệu ERP',crm:'Kinh doanh & CRM',marketing:'Marketing & SEO',work:'Điều phối AI',tasks:'Nhiệm vụ',agents:'Đội ngũ AI',logs:'Nhật ký hoạt động',connections:'Kết nối'};
-function navigate(p){if(!pages[p])p='overview';page=p;for(let e of $$('.page'))e.hidden=e.id!=='page-'+p;for(let e of $$('.nav'))e.classList.toggle('active',e.dataset.page===p);$('#breadcrumb').textContent=pages[p];$('#sidebar').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);window.scrollTo({top:0,behavior:'instant'});for(const el of $$('.ws-dock button'))el.setAttribute('aria-current',el.dataset.page===p?'page':'false');
+function navigate(p){if(!Object.hasOwn(pages,p))p='overview';page=p;for(let e of $$('.page'))e.hidden=e.id!=='page-'+p;for(let e of $$('.nav'))e.classList.toggle('active',e.dataset.page===p);$('#breadcrumb').textContent=pages[p];$('#sidebar').classList.remove('open');if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);window.scrollTo({top:0,behavior:'instant'});for(const el of $$('.ws-dock button'))el.setAttribute('aria-current',el.dataset.page===p?'page':'false');
  if(p==='workshop')loadWorkshop();if(p==='cockpit')loadCockpit();if(p==='control')loadControl();else document.dispatchEvent(new Event('arden-stop'));
  office?.suspend(p!=='overview'||$('#stage').hidden);if(p==='agents')showHeadshots();if(p==='overview'){startFloor();renderDetail();refreshRoom()}else if(inRoom){office?.reset();office?.finish();closeRoom()}
  if(p==='connections')renderConnections();if(p==='executive')loadExecutive();if(p==='operations')loadOperations();if(p==='ledger')loadLedger();if(p==='watch')loadWatch();if(p==='meet')loadMeet();if(p==='dispatch')loadDispatch();if(p==='workforce')loadHR();if(p==='marketing')return loadMarketingWork();if(p==='work')return loadOfficeWork();if(['tasks','overview','cockpit'].includes(p))return refreshAssignments();}
@@ -391,7 +391,20 @@ $$('input[name="mode"]').forEach(r=>r.onchange=()=>{$('#consentLine').hidden=r.v
 $('#taskForm').onsubmit=e=>{e.preventDefault();const task=$('#taskInput').value.trim();if(!task){toast('Vui lòng nhập nhiệm vụ.');return;}const mode=new FormData(e.target).get('mode');if(mode==='real'&&(!api.configured||!$('#consent').checked||($('#erpAIUse').checked&&!$('#erpAIConsent').checked))){toast('Cần cấu hình API và xác nhận trước.');return;}
  const selectedAgent=$('#taskAgent').value;const t={id:'NV-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase(),title:task,agents:selectedAgent==='auto'?route(task):[selectedAgent],mode,...(mode==='real'&&$('#erpAIUse').checked?{erpReport:$('#erpAIReport').value}:{}),status:'queued',progress:0,created:timestamp(),outputs:[]};tasks.unshift(t);$('#taskDialog').close();navigate('overview');execute(t);toast(mode==='demo'?'Đang chạy mô phỏng trên thiết bị.':'Đang thực hiện trên thiết bị.');};
 document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;if(target.dataset.page){navigate(target.dataset.page);if(target.dataset.exFilter){const select=$(target.dataset.page==='work'?'#workFilter':'#mkJobFilter');if(select){select.value=target.dataset.exFilter;select.dispatchEvent(new Event('change'));select.scrollIntoView({block:'center',behavior:'smooth'});}}}if(target.dataset.openTask!==undefined)assignTask(page==='overview'?selected:'director');if(target.dataset.remoteTask){const row=allAssignments().find(t=>taskKey(t)===target.dataset.remoteTask);if(row?.original)showJob(row.original);}if(target.dataset.agentCard){navigate('overview');selectAgent(target.dataset.agentCard);}if(target.dataset.task)openResult(target.dataset.task);if(target.dataset.close)document.getElementById(target.dataset.close).close();if(target.dataset.example){$('#taskInput').value=target.dataset.example;}if(target.dataset.filter){filter=target.dataset.filter;$$('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));renderTasks();}});
-window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+// A public employee link can open a blank dialog only. Never accept a
+// task payload, approval or identity from the URL.
+function visitOfficeLink(){
+ const pageName=location.hash.slice(1)||'cockpit';
+ const pick=pageName.match(/^(assign|chat)\/([a-z]+)$/);
+ if(!pick||!Object.hasOwn(amap,pick[2]))return navigate(pageName);
+ const [,mode,role]=pick;
+ if(document.querySelector('dialog[open]'))return;
+ navigate('overview');
+ selectAgent(role);
+ if(mode==='chat')conversations.open(role);
+ else assignTask(role);
+}
+window.addEventListener('hashchange',visitOfficeLink);
 $('#today').textContent=new Intl.DateTimeFormat('vi-VN',{weekday:'short',day:'numeric',month:'numeric',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
 
 const ERP_REPORTS={
@@ -535,7 +548,7 @@ initCockpit({agents:AGENTS,chat:(id,prefill)=>conversations.open(id,prefill),pre
  navigate('work');$('#jobRole').value=a.role;$('#jobTitle').value=a.title;$('#jobPriority').value=a.severity==='urgent'?'urgent':'normal';
  $('#jobRequest').value=a.sourceLabel+': '+a.value+' (báo cáo '+new Date(a.readAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+'). '+a.action+' Đọc lại nguồn ERP mới nhất, chỉ phân tích và đề xuất, không sửa Sheets, không gửi email hoặc phát hành VAT. Nêu nguồn và kết quả cần chủ xưởng xác nhận.';
  $('#jobTitle').focus();toast('Đã điền nháp; kiểm tra nội dung rồi lưu và duyệt nếu phù hợp.');
-});initMarketing((jobs)=>{marketingOK=!!jobs;marketingJobs=jobs||[];updateStats();renderDetail();renderAgents();});render();renderConnections();navigate(location.hash.slice(1)||'cockpit');checkApi();
+});initMarketing((jobs)=>{marketingOK=!!jobs;marketingJobs=jobs||[];updateStats();renderDetail();renderAgents();});render();renderConnections();visitOfficeLink();checkApi();
 function startFloor(){
  if(office||$('#sceneLoading').dataset.error)return;
  office=createOffice({

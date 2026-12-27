@@ -17,3 +17,7 @@ config.local.json
 *.bundle
 *.zip
 .DS_Store
+
+# Vercel
+web/
+.vercel/

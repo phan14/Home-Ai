@@ -1,0 +1,14 @@
+.env*
+config.local.json
+dist/
+web/
+.vercel/
+.openai/
+node_modules/
+*.log
+*.db
+*.sqlite*
+*.bundle
+*.zip
+*.pem
+*.key
