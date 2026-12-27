@@ -1,0 +1,1 @@
+ALTER TABLE meetings ADD COLUMN model_code TEXT NOT NULL DEFAULT '';

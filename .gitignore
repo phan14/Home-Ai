@@ -1,0 +1,19 @@
+dist/
+.sites-runtime/
+.env*
+!.env.example
+node_modules/
+
+# Cấu hình riêng và dữ liệu khi chạy
+config.local.json
+.openai/hosting.json
+.wrangler/
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.log
+*.bundle
+*.zip
+.DS_Store

@@ -1,0 +1,61 @@
+{
+  "project_id": "SAMPLE_SITE_PROJECT",
+  "plugins": [
+    {
+      "id": "SAMPLE_DRIVE_PLUGIN",
+      "connector_ids": [
+        "SAMPLE_DRIVE_CONNECTOR"
+      ]
+    },
+    {
+      "id": "SAMPLE_GMAIL_PLUGIN",
+      "connector_ids": [
+        "SAMPLE_GMAIL_CONNECTOR"
+      ]
+    },
+    {
+      "id": "SAMPLE_CLAY_PLUGIN",
+      "connector_ids": [
+        "SAMPLE_CLAY_CONNECTOR"
+      ]
+    },
+    {
+      "id": "SAMPLE_WPVIBE_PLUGIN",
+      "connector_ids": [
+        "SAMPLE_WPVIBE_CONNECTOR"
+      ]
+    },
+    {
+      "id": "SAMPLE_UPLOAD_POST_PLUGIN",
+      "connector_ids": [
+        "SAMPLE_UPLOAD_POST_CONNECTOR"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "SAMPLE_DRIVE_CONNECTOR",
+      "action_selection_mode": "read_only"
+    },
+    {
+      "id": "SAMPLE_GMAIL_CONNECTOR",
+      "action_selection_mode": "read_only"
+    },
+    {
+      "id": "SAMPLE_CLAY_CONNECTOR",
+      "action_selection_mode": "read_only"
+    },
+    {
+      "id": "SAMPLE_WPVIBE_CONNECTOR",
+      "action_selection_mode": "read_only"
+    },
+    {
+      "id": "SAMPLE_UPLOAD_POST_CONNECTOR",
+      "action_selection_mode": "read_only"
+    }
+  ],
+  "d1": "DB",
+  "capabilities": [
+    "mcp"
+  ]
+}

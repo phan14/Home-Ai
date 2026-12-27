@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS workshop_events (
+ seq INTEGER PRIMARY KEY AUTOINCREMENT,
+ owner TEXT NOT NULL,
+ module TEXT NOT NULL,
+ actor TEXT NOT NULL,
+ action TEXT NOT NULL,
+ reference TEXT NOT NULL,
+ revision INTEGER,
+ state TEXT NOT NULL,
+ event_at TEXT NOT NULL
+);

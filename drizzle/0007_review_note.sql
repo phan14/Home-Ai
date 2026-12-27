@@ -1,0 +1,1 @@
+ALTER TABLE office_work ADD COLUMN review_note TEXT NOT NULL DEFAULT '';

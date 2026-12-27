@@ -1,0 +1,135 @@
+/* Private planning workspace and compact mobile navigation. */
+:root{--ws-muted:#526872;--ws-ink:#123b3c;--ws-fill:#e7f4f0;--ws-warn:#92421d}
+.main,main,.page{min-width:0}
+#page-workshop,#page-cockpit{font-size:1.067rem;--muted:#556c75;line-height:1.48}
+#page-workshop :is(input,select,textarea){font:inherit;min-height:44px;border-radius:8px;border:1px solid #c6d4d7;padding:10px 12px;background:#fff;min-width:0;width:100%;max-width:100%;color:var(--text)}
+#page-workshop :is(select){appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,#506770 50%),linear-gradient(135deg,#506770 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#page-workshop textarea{resize:vertical;min-height:104px}
+#page-workshop label{display:grid;gap:5px;align-content:start;color:#394f58;font-size:.95rem;font-weight:600;min-width:0;line-height:1.4}
+#page-workshop label :is(input,select,textarea){font-size:1.067rem;font-weight:400}
+#page-workshop :is(h1,h2,h3,p){margin:0}
+#page-workshop h1{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.2}
+#page-workshop h2{font-size:1.2rem;letter-spacing:-.02em}
+#page-workshop h3{font-size:1.06rem}
+.ws-head,.ws-card>header,.ws-material>header,.ws-entry,.ws-paging,#wsStaffBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ws-head{margin-bottom:20px}
+#page-workshop #wsStamp,#page-workshop .ws-hint{font-size:.95rem;line-height:1.6;color:var(--ws-muted);margin:6px 0}
+#page-workshop .ws-loss{color:#ac3b2e!important}
+#page-workshop .button{white-space:normal;min-height:42px}
+#wsTabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid #cfdadd;margin-bottom:18px}
+#wsTabs button{padding:11px 13px;border-bottom:3px solid transparent;font-weight:600;font-size:.97rem;color:#455c65;transition:background .2s}
+#wsTabs button:hover{background:#e7eeef}
+#wsTabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:var(--ws-fill);border-radius:8px 8px 0 0}
+#wsMobileTab,.ws-dock,#wsStaffBar{display:none}
+.ws-notice{position:sticky;top:72px;z-index:8;margin-bottom:14px;color:#175848;border-radius:9px;background:#e1f5ed;border:1px solid #b9dfce;padding:12px 16px;font-size:1rem}
+.ws-notice.danger{color:#972f25;border-color:#edcac7;background:#fff5f2}
+.ws-card,.ws-stats{padding:20px;margin-bottom:16px;min-width:0;overflow-wrap:anywhere;scroll-margin-top:80px}
+.ws-card>header{margin-bottom:12px}
+.ws-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:20px 0}
+.ws-stats article{min-width:0;padding:0 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.ws-stats article:first-child{border:0}
+.ws-stats span,.ws-stats small,.ws-entry small,.ws-table small{color:var(--ws-muted);font-size:.94rem}
+.ws-stats small,.ws-entry small,.ws-table small{font-size:.87rem;display:block;font-weight:400}
+.ws-stats strong{font-size:clamp(1.2rem,1.65vw,1.65rem);color:var(--ws-ink);letter-spacing:-.03em}
+.ws-stats,.ws-table{font-variant-numeric:tabular-nums}
+.ws-actions,.ws-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0 0}
+.ws-toolbar{align-items:flex-end;margin-bottom:14px}
+.ws-toolbar label:first-child{flex:2 1 230px}
+.ws-toolbar label:nth-child(2){flex:1 1 160px}
+.ws-table{overflow:auto;max-width:100%;margin:12px 0 6px;border:1px solid var(--line);border-radius:9px;max-height:580px}
+.ws-table table{border-collapse:separate;border-spacing:0;width:100%;font-size:.96rem;color:#223843}
+.ws-table th,.ws-table td{padding:12px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);line-height:1.5}
+.ws-table th{background:#f2f7f7;color:#425961;position:sticky;top:0;z-index:2;font-weight:600}
+.ws-table tr:last-child td{border-bottom:0}
+.ws-table td:first-child,.ws-table th:first-child{text-align:left}
+.ws-table td:first-child{max-width:280px;white-space:normal;min-width:88px}
+.ws-table tbody tr:hover{background:#f7faf9}
+.ws-code{font-weight:700;color:#126b5b;text-underline-offset:3px;text-decoration:underline;padding:3px 0}
+.ws-tag{display:inline-block;background:#edf2f4;border-radius:6px;font-size:.94rem;color:#3e555f;font-weight:550;padding:4px 8px;line-height:1.45}
+.ws-tag.good{color:#146048;background:var(--ws-fill)}
+.ws-tag.bad{color:#963b21;background:#ffebe3}
+.ws-empty{background:#f5f8f8;border-radius:9px;padding:20px;margin-top:14px}
+.ws-split,.ws-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ws-form{align-items:end;margin-top:16px;gap:13px}
+.ws-all{grid-column:1/-1}
+.ws-variant{min-width:0;margin:18px 0 12px;padding:14px 16px 20px;border:1px solid #d1dfe0;border-radius:10px}
+.ws-variant legend{padding:0 8px;font-weight:700;color:var(--teal)}
+.ws-variant .ws-form{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 16px}
+.ws-entry,.ws-material,.ws-fold{border-top:1px solid var(--line);padding:15px 0}
+.ws-entry>div:first-child{flex:1 1 200px}
+#page-workshop .ws-entry p{margin:5px 0;white-space:pre-line}
+.ws-entry .ws-actions{margin:0}
+.ws-fold summary{cursor:pointer;color:#214641;font-weight:500}
+.ws-fold summary span{display:inline-block;padding:4px 9px;margin-left:6px;border-radius:6px;background:#f0f5f5;color:#4a626a;font-size:.95rem}
+.ws-load{overflow:auto}
+.ws-load>div{display:grid;grid-template-columns:110px repeat(10,minmax(66px,1fr));gap:7px;align-items:center;margin-top:11px}
+.ws-load>div>div{display:grid;text-align:center;gap:2px;font-size:.94rem;color:var(--ws-muted)}
+.ws-load meter{width:100%;height:12px;accent-color:var(--teal)}
+#wsResults,#wsDetail,#ld-cost,#ld-progress,#ld-material,.ws-form,#wsTabs{scroll-margin-top:85px}
+.ws-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-bottom:16px;padding:7px}
+.ws-shortcuts button,.ws-dock button{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.94rem;font-weight:600;color:#235c59;border-radius:8px;padding:11px 6px}
+.ws-shortcuts button:hover,.ws-dock button[aria-current="page"]{background:#e0f1eb;color:#12624e}
+.ws-shortcuts .icon,.ws-dock .icon{width:19px;height:19px}
+#page-cockpit :is(.cp-fields div,.cp-agent b,.cp-inbox-row b,.cp-alert span,.cp-search label,.cp-inbox-summary small){font-size:.94rem}
+#page-cockpit :is(.cp-agent small,.cp-muted,.cp-inbox-row small,.cp-metric small,.cp-empty){font-size:.87rem}
+#page-cockpit .cp-metric span{font-size:.95rem}
+#page-cockpit .cp-panel{overflow-wrap:anywhere}
+#page-cockpit .cp-alert{font-size:1.06rem}
+#page-cockpit .cp-agent{padding:12px}
+#page-cockpit .cp-source{border-color:#dbe5e5;border-left-color:#bd7f1e}
+#page-cockpit .cp-source.cp-good{border-left-color:#267d65}
+#page-cockpit .cp-source p{font-size:.94rem}
+#page-cockpit .cp-inbox-row .button{flex-shrink:0}
+#page-cockpit .cp-alert>div{min-width:0}
+#page-cockpit .cp-metric{justify-content:space-between}
+#page-cockpit .cp-actions .button{white-space:normal}
+.sidebar .nav{white-space:normal;line-height:1.35}
+.sidebar .navigation{min-height:0}
+.sidebar .navigation .nav>span:first-child{flex-shrink:0}
+@media(max-width:1210px){.ws-shortcuts{grid-template-columns:repeat(3,1fr)}.ws-split{grid-template-columns:1fr;gap:0}.ws-stats{grid-template-columns:repeat(2,1fr);row-gap:14px}.ws-stats article:nth-child(3){border:0}.ws-variant .ws-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1050px){#wsStaffBar{display:flex;padding:12px 14px;border-bottom:1px solid var(--line)}#wsStaffBar b,#wsStaffBar small{display:block}#wsStaffBar small{color:var(--ws-muted);font-size:.87rem}#wsStaffBar>div{flex:1;min-width:120px}}
+@media(max-width:760px){
+ #wsTabs{display:none}
+ #wsMobileTab{display:block;margin:0 0 14px;font-size:1.067rem;font-weight:600;color:var(--teal)}
+ .ws-head{gap:8px;flex-wrap:nowrap;margin-bottom:14px}
+ .ws-head h1{font-size:1.5rem}
+ #wsReload{padding:9px 11px;flex-shrink:0}
+ .ws-card{padding:15px;margin-bottom:12px}
+ .ws-card>header{gap:8px}
+ .ws-entry,.ws-material{padding:13px 0}
+ .ws-table th,.ws-table td{padding:10px}
+ .ws-stats article{padding:0 13px}
+ .ws-stats strong{font-size:1.25rem}
+ .ws-variant{padding:12px 10px}
+ .ws-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .ws-shortcuts button{font-size:.94rem;line-height:1.35;flex-direction:column;gap:5px;padding:10px 4px}
+ .ws-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:16;padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 16px #1437360b}
+ .ws-dock button{flex-direction:column;font-size:.84rem;font-weight:550;gap:4px;line-height:1.25;min-height:52px;padding:6px 1px}
+ .main-footer{margin-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ #toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ #page-overview .studioTools select,#staffTalk textarea{font-size:1.067rem}
+ #page-overview .scene-tools .scene-btn{width:40px;height:40px}
+ #page-overview .office-footer{display:flex;flex-wrap:wrap;gap:8px}
+ #page-overview .office-footer button{min-height:40px}
+ #page-overview .office-layout>*,#page-overview .ctRoom{min-width:0}
+ #page-overview .ctRoom{flex-wrap:wrap}
+ #page-overview .studioStats{display:grid;grid-template-columns:repeat(4,1fr)}
+ #page-cockpit .cp-inbox-row{flex-wrap:wrap}
+ #page-cockpit .cp-code{min-height:42px}
+ #page-cockpit .cp-inbox-row>div{flex:1 1 145px}
+ #page-cockpit .cp-columns{gap:0}
+ #page-cockpit .cp-metric strong{font-size:clamp(1.03rem,4.3vw,1.36rem)}
+ #page-cockpit .cp-header{gap:10px}
+ #page-cockpit .cp-header .cp-actions button{flex:1 1 auto}
+ .ws-notice{top:60px}
+}
+@media(max-width:530px){
+ .ws-form,.ws-variant .ws-form{grid-template-columns:minmax(0,1fr)}
+ .ws-stats span{font-size:.94rem}
+ .ws-actions .button{flex:1 1 128px}
+ .ws-table th:first-child,.ws-table td:first-child{position:sticky;left:0;background:#f6faf9;max-width:130px;white-space:normal;overflow-wrap:anywhere}
+ .ws-table th:first-child{z-index:3}
+ .ws-head .button span{display:none}
+ #wsStaffBar small{overflow-wrap:anywhere}
+}

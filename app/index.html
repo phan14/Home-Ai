@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101e26"><title>Arden AI Office V30</title>
+<link rel="stylesheet" href="/styles.css?v=30.1">
+<link rel="stylesheet" href="/workshop.css?v=30">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#cockpit" aria-label="Arden AI Office"><span class="brand-mark">A<span></span></span><span><b>ARDEN</b><small>AI OFFICE</small></span></a>
+  <div class="workspace"><span class="company-avatar">AR</span><div><strong>Xưởng may Arden</strong><small>Không gian quản lý</small></div></div>
+  <div class="navigation"><p>KHÔNG GIAN LÀM VIỆC</p>
+    <button data-page="cockpit" class="nav active"><span data-icon="grid"></span>Trung tâm chủ xưởng</button>
+    <button data-page="workshop" class="nav"><span data-icon="activity"></span>Kế hoạch &amp; giá thành</button>
+    <button data-page="control" class="nav"><span data-icon="grid"></span>Điều hành xưởng</button>
+    <button data-page="overview" class="nav"><span data-icon="factory"></span>Văn phòng 3D</button>
+    <button data-page="executive" class="nav"><span data-icon="activity"></span>Báo cáo tổng hợp</button>
+    <button data-page="meet" class="nav"><span data-icon="talk"></span>Phòng họp AI</button>
+    <button data-page="watch" class="nav"><span data-icon="alert"></span>Giám sát 24/7</button>
+    <button data-page="dispatch" class="nav"><span data-icon="clock"></span>Điều phối chuyền may</button>
+    <button data-page="operations" class="nav"><span data-icon="factory"></span>Vận hành xưởng</button>
+    <button data-page="ledger" class="nav"><span data-icon="list"></span>Sổ vận hành</button>
+    <button data-page="workforce" class="nav"><span data-icon="users"></span>Nhân sự &amp; tiền công</button>
+    <button data-page="erp" class="nav"><span data-icon="calculator"></span>Dữ liệu ERP</button>
+    <button data-page="crm" class="nav"><span data-icon="users"></span>Kinh doanh &amp; CRM</button>
+    <button data-page="marketing" class="nav"><span data-icon="globe"></span>Marketing &amp; SEO</button>
+    <button data-page="work" class="nav"><span data-icon="brief"></span>Điều phối AI</button>
+    <button data-page="tasks" class="nav"><span data-icon="list"></span>Nhiệm vụ <span id="navCount" class="nav-number">0</span></button>
+    <button data-page="agents" class="nav"><span data-icon="users"></span>Đội ngũ AI</button>
+    <button data-page="logs" class="nav"><span data-icon="activity"></span>Nhật ký hoạt động</button>
+    <p>HỆ THỐNG</p>
+    <button data-page="connections" class="nav"><span data-icon="plug"></span>Kết nối</button>
+  </div>
+  <div class="sidebar-footer"><div class="mode-note"><span class="dot amber"></span><div><b id="sideMode">Chế độ mô phỏng</b><small id="sideModeDescription">Chưa có kết nối AI thật</small></div></div><div class="profile"><div class="avatar">A</div><div><b>Quản trị viên</b><small>Chủ doanh nghiệp</small></div></div></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="top-left"><button id="mobileMenu" class="icon-btn mobile-menu" aria-label="Mở menu"><span data-icon="menu"></span></button><div class="breadcrumb">Arden <span>/</span> <b id="breadcrumb">Tổng quan</b></div></div><div class="top-right"><span class="date" id="today"></span><button class="button outline mode-button" data-page="connections"><span class="dot amber" id="apiDot"></span><span id="apiLabel">Chưa kết nối</span></button><button id="newTask" class="button primary"><span data-icon="plus"></span> Giao việc</button></div></header>
+<main id="content">
+<section class="page" id="page-cockpit" hidden>
+ <div class="cp-header"><div><h1>Trung tâm chủ xưởng</h1><p>Hôm nay cần xử lý gì tại Arden?</p></div><div class="cp-actions"><button class="button outline" data-page="overview">Văn phòng 3D</button><button class="button primary" id="cpReload">Làm mới</button></div></div>
+ <div class="cp-source panel" id="cpSource" role="status">Đang tải dữ liệu đã lưu…</div>
+ <div id="cpMetrics" class="cp-metrics"></div>
+ <nav class="ws-shortcuts panel" aria-label="Nghiệp vụ xưởng">
+  <button data-ws-link="profit"><span data-icon="calculator"></span>Lãi theo đơn</button>
+  <button data-ws-link="capacity"><span data-icon="factory"></span>Năng suất</button>
+  <button data-ws-link="supply"><span data-icon="list"></span>Vật tư &amp; giá nhập</button>
+  <button data-ws-link="trial"><span data-icon="target"></span>Thử nhận đơn</button>
+  <button data-ws-link="memory"><span data-icon="file"></span>Kinh nghiệm</button>
+  <button data-ws-link="audit"><span data-icon="shield"></span>Quyền AI</button>
+ </nav>
+ <div class="cp-columns">
+  <section class="panel cp-panel"><div class="cp-heading"><h2>Ưu tiên sản xuất</h2><button class="text-btn" data-page="watch">Giám sát 24/7</button></div><div id="cpAlerts"></div></section>
+  <section class="panel cp-panel"><div class="cp-heading"><h2>Việc cần anh quyết định</h2><button class="text-btn" data-page="work">Hàng đợi</button></div><div id="cpInbox"></div></section>
+ </div>
+ <section class="panel cp-panel"><div class="cp-heading"><h2>Hồ sơ đơn hàng 360°</h2><button class="text-btn" data-page="operations">Vận hành xưởng</button></div><div class="cp-search"><label for="cpOrder">Mã đơn ERP</label><input id="cpOrder" type="search" placeholder="Ví dụ: DN72" maxlength="80" autocomplete="off"><button class="button outline" id="cpClear">Xóa tìm kiếm</button></div><div id="cpOrders" class="cp-orders"></div><div id="cpDetail" aria-live="polite"></div></section>
+ <section class="panel cp-panel"><div class="cp-heading"><h2>Trao đổi trực tiếp với nhân viên AI</h2><button class="text-btn" data-page="agents">Toàn đội</button></div><p class="cp-muted">Tra cứu nhanh theo dữ liệu đã lưu hoặc gửi nhiệm vụ để ChatGPT xử lý sau khi anh duyệt.</p><div id="cpAgents" class="cp-agents"></div></section>
+</section>
+<section class="page" id="page-workshop" hidden>
+ <header class="ws-head"><div><h1>Kế hoạch &amp; giá thành</h1><p id="wsStamp">Đang kiểm tra nguồn…</p></div><button type="button" class="button outline" id="wsReload"><span data-icon="reset"></span>Làm mới</button></header>
+ <nav id="wsTabs" aria-label="Nghiệp vụ xưởng"></nav>
+ <select aria-label="Nghiệp vụ xưởng" id="wsMobileTab"></select>
+ <div id="wsNotice" role="status" hidden></div>
+ <div id="wsBody"></div>
+</section>
+<section class="page" id="page-control" hidden>
+ <div id="ctPanel">
+  <div class="ctHero"><div><small>ARDEN AI OFFICE &nbsp; / &nbsp; V30</small><h1>Điều hành xưởng may</h1><div id="ctStamp">Đang đọc dữ liệu…</div></div>
+   <div class="ctActions"><button class="button" data-page="overview">Văn phòng 3D</button><button class="button" id="ctReload">Cập nhật</button></div>
+  </div>
+  <div id="ctTabs" aria-label="Nghiệp vụ điều hành"></div>
+  <div id="ctNote" role="status" hidden></div>
+  <div id="ctBody"></div>
+ </div>
+ <section class="panel ctBox ctAssistant"><header><h2>Trợ lý giám đốc</h2><b>Chỉ tra cứu</b></header>
+  <div class="ctActions"><input id="ctVoice" aria-label="Câu hỏi cho trợ lý" placeholder="Đơn nào sát hạn?" maxlength="160"><button class="button primary" id="ctAsk">Hỏi</button><button class="button outline" id="ctMic">Bật micro</button><button class="button outline" id="ctSpeak" disabled>Đọc kết quả</button><button class="button outline" id="ctStop">Dừng</button></div>
+  <p id="ctReply" aria-live="polite">Hỏi theo mã đơn hoặc về lịch chuyền, dòng tiền, lợi nhuận và cơ hội bán hàng.</p>
+  <small>Micro chỉ nghe một câu khi anh bật. Trình duyệt có thể xử lý giọng nói trực tuyến. Office không lưu âm thanh.</small>
+ </section>
+</section>
+<section class="page" id="page-overview" hidden>
+  <div class="studioHead">
+    <div><h1>Văn phòng AI Arden</h1><p>Chọn một phòng, sau đó chọn nhân viên để trao đổi và giao việc.</p></div>
+    <div class="studioStats">
+      <span><b id="staffCount">17</b>Nhân viên AI</span>
+      <span><b id="metricRunning">0</b>Đang xử lý</span>
+      <span><b id="metricQueued">0</b>Chờ xử lý</span>
+      <span><b id="metricDone">0</b>Hoàn thành</span>
+    </div>
+  </div>
+  <nav id="roomBar" aria-label="Chọn phòng ban"></nav>
+  <div class="office-layout">
+    <section class="panel office-panel">
+      <div class="studioTools">
+       <select id="officeZone" aria-label="Khu vực văn phòng"></select>
+       <select id="staffPicker" aria-label="Tìm nhân viên AI"></select>
+       <div class="view-switch" role="group" aria-label="Kiểu hiển thị"><button class="selected" id="view3d">3D</button><button id="viewList">Danh sách</button></div>
+      </div>
+      <div id="zoneCrumb" hidden><button id="backToFloor" type="button">Toàn cảnh</button><span aria-hidden="true">/</span><b></b><span id="zoneCount"></span></div>
+      <div id="roomFeed" hidden></div>
+      <div class="stage" id="stage">
+       <div class="scene-header">
+        <button id="showWider" hidden type="button">Xem cả phòng</button>
+        <div class="scene-tools">
+         <button class="scene-btn" id="zoomIn" title="Phóng to" aria-label="Phóng to">+</button>
+         <button class="scene-btn" id="zoomOut" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+         <button class="scene-btn" id="resetCamera" title="Toàn cảnh" aria-label="Đặt lại góc nhìn"><span data-icon="reset"></span></button>
+         <button class="scene-btn" id="fullScreen" title="Toàn màn hình" aria-label="Toàn màn hình"><span data-icon="expand"></span></button>
+        </div>
+       </div>
+       <div id="sceneCanvas" aria-label="Văn phòng 3D tương tác"></div><div id="agentLabels"></div>
+       <div id="walkHud" hidden><span></span><button id="walkSkip">Bỏ qua</button></div>
+       <div id="fullStaff"><b></b><button class="button primary" id="fullProfile">Hồ sơ</button><button type="button" id="fullTalk" class="button primary">Trao đổi</button></div>
+       <div class="stage-hint"><span data-icon="mouse"></span> Chọn phòng · Kéo để xoay · Cuộn để phóng to</div>
+       <div class="scene-loading" id="sceneLoading">Đang dựng văn phòng 3D…</div>
+      </div>
+      <div class="agent-grid" id="inlineAgents" hidden></div>
+      <div id="wsStaffBar"><div><b id="wsStaffName"></b><small id="wsStaffDept"></small></div><button class="button primary" id="wsStaffChat"><span data-icon="talk"></span>Trao đổi</button></div>
+      <div id="seatList" aria-label="Nhân viên tại phòng"></div>
+      <div class="office-footer">
+       <span id="doneLabel"></span><button id="walkAgain" class="text-btn">Xem lại cảnh vào ca</button><button id="qualityToggle" class="text-btn">Chất lượng tự động</button>
+      </div>
+      <div class="ctRoom"><button class="button primary" id="roomView">Phòng họp 3D</button><span id="roomCaption"></span><button class="button outline" id="newMeeting">Tạo cuộc họp</button></div>
+      <div id="roomTurns" hidden></div>
+    </section>
+    <section class="panel detail-panel">
+     <div class="panel-header"><h2>Hồ sơ nhân viên</h2><button class="icon-btn" id="nextAgent" title="Nhân viên tiếp theo" aria-label="Nhân viên tiếp theo"><span data-icon="right"></span></button></div>
+     <div id="agentDetail"></div>
+    </section>
+  </div>
+  <div class="work-banner exec-banner"><div><b>Phòng họp AI</b><span>Giao việc theo mã đơn, xem phản biện và duyệt kết luận.</span></div><button class="button primary" data-page="meet">Mở phòng họp</button></div>
+  <div class="work-banner exec-banner"><div><b>Điều phối chuyền may</b><span>Kiểm tra khối lượng còn lại và ngày giao dự kiến theo từng đơn.</span></div><button class="button primary" data-page="dispatch">Xem lịch chuyền</button></div>
+  <div class="work-banner exec-banner"><div><b>Nhân sự &amp; chuyền may</b><span>Chấm công, phân bổ giờ làm và chi phí tiền công theo mã đơn.</span></div><button class="button primary" data-page="workforce">Mở nhân sự</button></div>
+  <div class="work-banner exec-banner"><div><b>Giám sát xưởng 24/7</b><span>Cảnh báo theo ERP và sổ vận hành, nháp phân công tự động.</span></div><button class="button primary" data-page="watch">Mở giám sát</button></div>
+  <div class="work-banner exec-banner"><div><b>Quản lý sản xuất &amp; giá thành</b><span>Đọc lệnh, kiểm tra hạn, định mức nguyên liệu và lợi nhuận từng mã.</span></div><button class="button primary" data-page="operations">Mở vận hành xưởng</button></div>
+  <div class="work-banner exec-banner"><div><b>Điều hành hôm nay</b><span>KPI thực tế, cảnh báo ưu tiên và công việc cần anh duyệt.</span></div><button class="button primary" data-page="executive">Mở trung tâm điều hành</button></div>
+  <div class="work-banner"><div><b>Báo cáo điều hành & công việc ChatGPT</b><span>Báo cáo thật, duyệt công việc & theo dõi trạng thái từ máy chủ.</span></div><button class="button primary" data-page="work">Mở điều phối AI</button></div>
+  <div class="work-banner"><div><b>Marketing, SEO &amp; TikTok</b><span>Đọc hiệu suất kênh, theo dõi nội dung và giao việc cho nhóm AI.</span></div><button class="button primary" data-page="marketing">Mở Marketing</button></div>
+  <section class="panel task-preview"><div class="panel-header"><div class="panel-title"><h2>Nhiệm vụ gần đây</h2><span>Kết quả thực và mô phỏng được phân biệt rõ.</span></div><button class="text-btn" data-page="tasks">Xem tất cả</button></div><div id="recentTasks"></div></section>
+</section>
+<section class="page" id="page-executive" hidden>
+  <div class="page-intro"><div><h1>Điều hành hôm nay</h1><p>Ảnh chụp báo cáo ERP, Marketing và hàng đợi công việc trên máy chủ.</p></div><button class="button outline" id="exReload">Làm mới báo cáo</button></div>
+  <div id="exError" class="ex-error" role="status" hidden></div>
+  <section class="panel ex-source-panel"><div class="ex-source-head"><b>Độ mới dữ liệu</b><small id="exStamp">Chờ xác minh máy chủ</small></div><div id="exSources" class="ex-sources"><div class="empty">Đang chờ dữ liệu.</div></div></section>
+  <div id="exMetrics" class="ex-metrics"><div class="empty">Đang chờ báo cáo.</div></div>
+  <p class="ex-context" id="exContext"></p><p class="ex-context" id="exCoverage"></p>
+  <section class="panel ex-panel"><div class="ex-heading"><h2>Sổ vận hành nội bộ</h2><button class="ex-link" data-page="ledger">Mở sổ ↗</button></div><p class="ex-caption" id="exWatchLink"></p><p class="ex-caption" id="exHR"></p><button class="ex-link" data-page="workforce">Mở nhân sự</button><button class="ex-link" data-page="watch">Mở giám sát V10</button><p class="ex-caption" id="exLedgerSource">Chưa xác minh nguồn.</p><div id="exLedgerCounts" class="ex-crm-grid"></div></section>
+  <div class="work-banner exec-banner"><div><b>Họp theo đơn hàng</b><span id="exMeetingStats">Xem tình trạng các cuộc họp.</span></div><button class="button primary" data-page="meet">Phòng họp AI</button></div>
+  <section class="panel ex-brief"><h2>Tiến độ và báo cáo ChatGPT</h2><p id="exSummary">Chưa có tổng hợp được xác nhận.</p></section>
+  <div class="ex-dual">
+    <section class="panel ex-panel"><div class="ex-heading"><h2>Việc cần ưu tiên</h2><small id="exAlertCount">Chưa xác minh</small></div><p class="ex-caption">Cảnh báo theo quy tắc, không kết luận sai sót. Nút chuẩn bị việc chỉ điền nội dung nháp.</p><div id="exAlerts"><div class="empty">Chờ báo cáo.</div></div></section>
+    <section class="panel ex-panel"><div class="ex-heading"><h2>Tiến độ đội ngũ AI</h2><button class="ex-link" data-page="work">Điều phối ↗</button></div><div id="exQueue" class="ex-queue-grid"><div class="empty">Chờ xác minh.</div></div><h3>Cần anh quyết định</h3><p class="ex-caption" id="exPendingLabel">Chờ đọc hàng đợi.</p><div id="exPending"><div class="empty">Đang chờ dữ liệu.</div></div></section>
+  </div>
+  <section class="panel ex-panel"><div class="ex-heading"><h2>Kinh doanh &amp; CRM</h2><button class="button outline" id="exCRMRead">Đọc tổng hợp CRM</button></div><div id="exCRMStats" class="ex-crm-grid"></div><p class="ex-caption" id="exCRMStatus">Bấm đọc nguồn để nhận số lượng khách tiềm năng và việc cần liên hệ. Không gửi email.</p></section>
+  <section class="panel ex-panel"><div class="ex-heading"><h2>Hiệu suất Marketing</h2><button class="ex-link" data-page="marketing">Marketing &amp; SEO ↗</button></div><div class="ex-channels" id="exMkt"><div class="empty">Chờ báo cáo.</div></div></section>
+  <section class="panel ex-panel"><div class="ex-heading"><h2>Lịch sử ERP</h2><small>Tối đa 14 báo cáo đã lưu</small></div><div id="exHistory"><div class="empty">Chờ lịch sử.</div></div></section>
+</section>
+<section class="page" id="page-meet" hidden>
+ <div class="page-intro op-intro"><div><h1>Phòng họp AI</h1><p>Trao đổi theo mã đơn • ChatGPT xử lý lần lượt sau khi anh duyệt.</p></div><div class="ld-actions"><button class="button outline" id="mtReload">Làm mới</button><button class="button primary" id="mtNew">Mở cuộc họp</button></div></div>
+ <div id="mtNotice" role="status" hidden></div>
+ <div id="mtGrid">
+ <section class="panel mtInbox"><h2>Hộp thư nội bộ</h2><div class="mtFilters"><select id="mtRole" aria-label="Hộp thư phòng ban"></select><select id="mtState" aria-label="Lọc trạng thái"></select></div><div id="mtList"></div></section>
+ <section class="panel mtRoom" id="mtBody" aria-live="polite"><p>Đang kiểm tra dữ liệu…</p></section>
+ </div>
+ <details class="panel mtMemory"><summary>Bộ nhớ theo mã mẫu <span id="mtCount"></span></summary><input type="search" id="mtSearch" placeholder="Tìm mã mẫu hoặc mã đơn" aria-label="Tra cứu kinh nghiệm"><div id="mtLibrary"></div></details>
+ <p class="mtFoot" id="mtFoot"></p>
+</section>
+<section class="page" id="page-dispatch" hidden>
+ <div class="page-intro"><div><h1>Điều phối chuyền may</h1><p id="dpSource">Đang đọc dữ liệu xưởng…</p></div><div class="ld-actions"><button class="button outline" id="dpRefresh">Tính lại lịch</button><button class="button primary" id="dpSync">Đồng bộ ERP</button></div></div>
+ <div id="dpMessage" role="status" hidden></div>
+ <div id="dpStats" class="op-kpis op-four"></div>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Lịch đề xuất</h2><p id="dpBasis"></p></div><div class="ld-actions"><button class="button outline" data-page="workforce">Nhân sự &amp; ca làm</button><button class="button primary" id="dpApprove" disabled>Duyệt lịch</button></div></div>
+ <div id="dpGantt"></div><div id="dpLast"></div></section>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Hạn giao và tiến độ từng đơn</h2><p id="dpInfo"></p></div><div class="op-controls"><input id="dpSearch" placeholder="Mã đơn, sản phẩm…" type="search" aria-label="Tìm đơn điều phối"><select id="dpFilter" aria-label="Lọc lịch"><option value="all">Tất cả đơn mở</option><option value="late">Dự kiến sau hạn</option><option value="waiting">Chưa xếp lịch</option><option value="assigned">Đã xếp chuyền</option><option value="near">Sát hạn</option><option value="past">Hạn đã qua</option></select></div></div>
+ <div id="dpOrders"></div><div id="dpIssues"></div></section>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Năng lực từng chuyền</h2><p id="dpSample"></p></div><button class="button outline" data-page="ledger">Mở sổ sản lượng</button></div><div id="dpLines"></div></section>
+ <details class="panel op-panel dp-help"><summary>Cách tính và giới hạn dự báo</summary>
+ <p>Ưu tiên hạn giao gần nhất. Mỗi đơn vào một chuyền có ngày giao dự kiến sớm nhất, bắt đầu từ ngày làm việc kế tiếp và bỏ Chủ nhật. Các đơn có thể dùng chung một ngày nếu chuyền còn giờ. Lịch xét tối đa 365 ngày làm việc, chưa trừ lễ, sự cố hoặc thời gian đổi mẫu.</p>
+ <p>SL còn may = SL yêu cầu trên lệnh − sản lượng may V9 đã duyệt − số đã may ngoài V9 do anh xác nhận. Không dùng SL giao để thay thế SL đã may. Khi ghi bù số cũ vào V9, hãy giảm phần ngoài sổ tương ứng. Chênh lệch giữa công đoạn chỉ là dấu hiệu cần đối chiếu.</p>
+ <p>Năng suất = tổng lượt SP may đạt / tổng giờ công trực tiếp từ phiếu V11 đã duyệt có đo SL trong 28 ngày. Ưu tiên cùng sản phẩm, chỉ dùng bình quân chuyền khi anh cho phép. Kiểm tra cách đếm SP giữa các thợ để tránh trùng. Ngày giao dự kiến cộng thêm số ngày làm việc sau may do anh nhập.</p>
+ <p>Giờ thiếu tính theo thời gian khả dụng của chuyền trước hạn, sau khi trừ việc đã phân bổ. Số người bổ sung chỉ là ước tính nếu giữ cùng năng suất và số phút mỗi người. Không phải cam kết giao hàng. Lịch duyệt lưu riêng trong Office, không ghi lên ERP.</p></details>
+ <dialog id="dpDialog" class="ld-dialog"><form id="dpForm"><h2 id="dpTitle"></h2><div id="dpFields"></div><p id="dpError" class="op-error" role="alert" hidden></p><div class="ld-actions"><button type="button" class="button outline" id="dpCancel">Quay lại</button><button type="submit" class="button primary" id="dpSubmit">Lưu và tính lại</button></div></form></dialog>
+</section>
+<section class="page" id="page-workforce" hidden>
+ <div class="page-intro op-intro"><div><h1>Nhân sự &amp; chuyền may</h1><p>Chấm công thực tế, sản lượng công đoạn và tiền công theo mã đơn ERP.</p></div><div class="ld-actions"><button class="button outline" data-page="dispatch">Lịch chuyền</button><button class="button outline" id="hrReload">Làm mới</button><button class="button primary" id="hrPrepare">Giao AI phân tích</button></div></div>
+ <section class="panel op-source"><div><b>ERP · Đối chiếu mã đơn</b><p id="hrSource">Đang xác minh...</p></div><button class="button outline" data-page="operations">Mở vận hành xưởng</button></section>
+ <div id="hrError" class="op-error" role="alert" hidden></div><div id="hrNotice" class="ld-notice" role="status" hidden></div>
+ <div class="hr-period panel"><label>Ngày ghi nhận / báo cáo <input id="hrDay" type="date" required></label><label>Tháng tiền công <input id="hrMonth" type="month" required></label><span>Giờ Việt Nam · chỉ tổng hợp phiếu đã duyệt</span></div>
+ <div id="hrKpis" class="op-kpis op-four"></div>
+ <div class="op-tabs" role="tablist" aria-label="Nhân sự và tiền công"><button role="tab" data-hr-tab="staff">Nhân sự &amp; chuyền</button><button role="tab" data-hr-tab="attendance">Chấm công</button><button role="tab" data-hr-tab="labor">Sản lượng &amp; tiền công</button><button role="tab" data-hr-tab="report">Báo cáo</button></div>
+ <div class="op-subpage" id="hr-staff">
+  <div class="hr-two">
+   <section class="panel op-panel"><div class="op-heading"><h2>Chuyền / tổ sản xuất</h2><button class="button outline op-mini" id="hrNewTeam">Thêm mới</button></div><form id="hrTeamForm" class="op-form hr-master"><label>Mã chuyền<input id="hrTeamCode" required maxlength="30" pattern="[A-Za-z0-9_.-]+" placeholder="VD: MAY-01"></label><label>Tên chuyền<input id="hrTeamName" required maxlength="100" placeholder="Tên tổ/chuyền"></label><label>Trạng thái<select id="hrTeamActive"><option value="true">Hoạt động</option><option value="false">Ngừng hoạt động</option></select></label><button type="submit" class="button primary" disabled>Lưu chuyền</button></form><div id="hrTeamList"></div></section>
+   <section class="panel op-panel"><div class="op-heading"><h2>Hồ sơ nhân sự</h2><button class="button outline op-mini" id="hrNewStaff">Thêm mới</button></div><p class="op-note">Chỉ lưu mã, tên hiển thị, chuyền và trạng thái. Không nhập giấy tờ, ngân hàng hoặc dữ liệu sinh trắc.</p><form id="hrStaffForm" class="op-form hr-master"><label>Mã nhân sự<input id="hrStaffCode" required maxlength="30" pattern="[A-Za-z0-9_.-]+" placeholder="VD: NV001"></label><label>Họ và tên<input id="hrStaffName" required maxlength="100" placeholder="Tên người lao động"></label><label>Chuyền<select id="hrStaffTeam" required></select></label><label>Trạng thái<select id="hrStaffActive"><option value="true">Hoạt động</option><option value="false">Ngừng hoạt động</option></select></label><button type="submit" class="button primary" disabled>Lưu hồ sơ</button></form><div id="hrStaffList"></div></section>
+  </div>
+ </div>
+ <div class="op-subpage" id="hr-attendance" hidden>
+  <section class="panel op-panel"><h2>Ghi nhận ca làm đã hoàn thành</h2><p class="op-note">Mỗi nhân sự một phiếu ca/ngày; ca qua đêm tính về ngày bắt đầu. Chỉ giờ đã làm, có trừ thời gian nghỉ. Không tự tính lương từ chấm công.</p>
+   <form id="hrAttendanceForm" class="op-form hr-form"><label>Nhân sự<select id="hrAttStaff" required></select></label><label>Giờ vào<input id="hrStart" type="time" required></label><label>Giờ ra<input id="hrEnd" type="time" required></label><label>Phút nghỉ<input id="hrBreak" type="number" min="0" max="720" step="1" required placeholder="Nhập phút (0 nếu không có)"></label><label class="hr-check"><input id="hrOvernight" type="checkbox"> Ca kết thúc ngày hôm sau</label><div class="op-result" id="hrAttPreview">Chưa đủ giờ vào/ra.</div><label class="ld-span">Tham chiếu / ghi chú<input id="hrAttNote" maxlength="240" placeholder="Phiếu chấm công…"></label><button type="submit" class="button primary" disabled>Lưu ca nháp</button></form>
+  </section>
+  <section class="panel op-panel"><h2>Ca làm đã duyệt theo ngày</h2><p class="op-note">Giờ còn lại là phút ca chưa phân bổ vào đơn, không phải giờ nhàn rỗi.</p><div id="hrAttList"></div></section>
+ </div>
+ <div class="op-subpage" id="hr-labor" hidden>
+  <section class="panel op-panel"><h2>Ghi sản lượng &amp; tiền công theo mã đơn</h2><p class="op-note">Một phiếu đã duyệt cho mỗi ca × mã đơn × công đoạn. Gộp đợt cùng công đoạn trước khi nhập, không tính hai lần theo giờ và sản phẩm.</p><form id="hrLaborForm" class="op-form hr-form">
+    <label>Phiếu ca đã duyệt<select id="hrLaborAttendance" required></select></label><label>Mã đơn ERP<select id="hrOrder" required></select></label><label>Công đoạn<select id="hrStage"><option value="cut">Cắt</option><option value="sewing">May</option><option value="iron">Ủi</option><option value="finish">Hoàn thiện</option><option value="qc">Kiểm tra chất lượng</option><option value="packing">Đóng gói</option><option value="other">Khác</option></select></label>
+    <label>Hình thức tính<select id="hrBasis"><option value="piece">Theo sản phẩm đạt</option><option value="hour">Theo giờ trực tiếp</option></select></label><label>Số SP đạt (công đoạn)<input id="hrQty" type="number" min="1" max="1000000" step="1" required placeholder="SL thực tế"></label><label>Phút làm trực tiếp<input id="hrMinutes" type="number" min="1" max="1440" step="1" required placeholder="Phút phân bổ vào đơn"></label>
+    <label id="hrRateLabel">Đơn giá (đ/SP)<input id="hrRate" type="number" min="1" max="1000000000" step="1" required placeholder="Đơn giá đã xác nhận"></label><div class="op-result hr-labor-preview" id="hrWagePreview">Chưa đủ dữ liệu tính tiền công.</div>
+    <label class="ld-span">Tham chiếu / ghi chú<input id="hrLaborNote" maxlength="240" placeholder="Phiếu sản lượng / thỏa thuận đơn giá…"></label><button type="submit" class="button primary" disabled>Lưu tiền công nháp</button>
+  </form><p class="op-note" id="hrLaborHint"></p></section>
+  <section class="panel op-panel"><h2>Năng suất chuyền theo công đoạn</h2><p class="op-note">Lượt SP đạt / giờ lao động phân bổ của từng công đoạn; không cộng thành số thành phẩm duy nhất.</p><div id="hrStageTable"></div></section>
+ </div>
+ <div class="op-subpage" id="hr-report" hidden>
+  <section class="panel op-panel"><div class="op-heading"><div><h2>Tiền công theo nhân sự · tháng đã chọn</h2><p>Tổng tiền công nội bộ từ phiếu đã duyệt; chưa gồm phụ cấp, khấu trừ, bảo hiểm, làm thêm, thuế hoặc lương đã trả.</p></div><button id="hrCsv" class="button outline" disabled>Xuất CSV tháng</button></div><div id="hrPayroll"></div></section>
+  <section class="panel op-panel"><div class="op-heading"><div><h2>Chi phí nhân công từng mã đơn</h2><p>Tổng lũy kế mọi ngày từ V11, không tự cộng vào chi phí V9/ERP.</p></div><button class="button outline" data-page="ledger">Đối chiếu giá thành V9</button></div><div id="hrOrderCosts"></div></section>
+ </div>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Nhật ký phiếu &amp; phê duyệt</h2><p>Ưu tiên nháp, tối đa 250 phiếu của tháng/ngày đã chọn. Hủy luôn lưu lý do.</p></div><div class="op-controls"><select id="hrState" aria-label="Trạng thái"><option value="all">Tất cả</option><option value="draft">Nháp</option><option value="approved">Đã duyệt</option><option value="voided">Đã hủy</option></select><select id="hrKind" aria-label="Loại phiếu"><option value="all">Mọi phiếu</option><option value="attendance">Chấm công</option><option value="labor">Tiền công</option></select><input type="search" id="hrSearch" aria-label="Tìm phiếu" placeholder="Mã nhân sự, mã đơn…"></div></div><div id="hrHistory"></div></section>
+ <dialog id="hrDialog" class="ld-dialog"><h2 id="hrDlgTitle">Xác nhận</h2><p id="hrDlgSummary"></p><label id="hrReasonWrap" hidden>Lý do hủy<textarea id="hrReason" maxlength="240" rows="3"></textarea></label><p class="op-error" id="hrDlgError" role="alert" hidden></p><div class="ld-actions"><button class="button outline" id="hrCancel">Quay lại</button><button class="button primary" id="hrConfirm">Xác nhận</button></div></dialog>
+</section>
+<section class="page" id="page-watch" hidden>
+ <div class="page-intro op-intro"><div><h1>Trung tâm giám sát xưởng</h1><p>Cảnh báo và phân công dựa trên bản đọc ERP thật, cập nhật định kỳ kể cả khi đóng website.</p></div><div class="ld-actions"><button class="button outline" id="wtReload">Làm mới</button><button class="button primary" id="wtSync">Đồng bộ ERP ngay</button></div></div>
+ <div id="wtError" class="op-error" role="alert" hidden></div><div id="wtNotice" class="ld-notice" role="status" hidden></div>
+ <section class="panel wt-health"><div><span class="wt-eyebrow">Độ mới giám sát</span><h2 id="wtHealth">Chưa kiểm tra</h2><p id="wtSource">Đang đọc nguồn…</p></div><div><span class="wt-eyebrow">Lần chạy gần nhất</span><strong id="wtLast">—</strong><p id="wtLastDetail">Lịch mục tiêu: mỗi giờ · VN</p></div><div><span class="wt-eyebrow">Phạm vi</span><strong>ERP chỉ đọc</strong><p>Chỉ nháp công việc Office, không tự duyệt.</p></div></section>
+ <p id="wtWarning" class="op-source-warning" hidden></p>
+ <div id="wtKpis" class="op-kpis op-four"></div>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Cảnh báo &amp; đề xuất phân công</h2><p>Nhóm chuyên môn được gợi ý tự động. Chủ xưởng duyệt nhiệm vụ trước khi xử lý.</p></div><div class="op-controls"><select id="wtFilter" aria-label="Lọc cảnh báo"><option value="all">Tất cả</option><option value="urgent">Ưu tiên cao</option><option value="review">Cần kiểm tra</option><option value="info">Thiếu dữ liệu</option></select></div></div><div id="wtAlerts"></div></section>
+ <div class="wt-two">
+  <section class="panel op-panel"><h2>Dự báo vật tư</h2><p class="op-note">Chỉ so sánh nhu cầu còn lại đã xác nhận trong 48 giờ với tồn V9 cùng đơn vị. Không tự đặt mua.</p><form id="wtDemandForm" class="op-form wt-config"><label>Mã vật tư<select id="wtMaterial" required></select></label><label>Nhu cầu còn lại<input id="wtDemand" type="number" min="0" max="1000000" step=".001" placeholder="Chưa xác nhận"></label><button class="button primary" type="submit" disabled>Lưu nhu cầu</button></form><p id="wtMatHint" class="op-note"></p><div id="wtMaterials"></div></section>
+  <section class="panel op-panel"><h2>Năng lực &amp; kế hoạch</h2><p class="op-note">Kịch bản bắt đầu ngày kế tiếp, không tính Chủ nhật. SL yêu cầu chưa trừ số đã làm, theo lệnh khớp, loại đơn chưa cọc.</p><form id="wtCapacityForm" class="op-form wt-config"><label>Công suất xưởng (SP/ngày)<input id="wtCapacity" type="number" min="1" max="1000000" step="1" placeholder="Chưa xác nhận"></label><button class="button primary" type="submit" disabled>Lưu công suất</button></form><div id="wtCapacityResult"></div></section>
+ </div>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Sản lượng &amp; giá thành</h2><p>Chỉ bản ghi đã duyệt. Không cộng các công đoạn hoặc hai nguồn chi phí.</p></div><button class="button outline" data-page="ledger">Mở sổ vận hành</button></div><div id="wtProgress" class="op-small-stats"></div><p id="wtCost" class="op-note"></p><p id="wtDispatch" class="op-note"></p><button class="button outline" data-page="dispatch">Xem lịch chuyền</button><p id="wtHR" class="op-note"></p><button class="button outline" data-page="workforce">Mở nhân sự &amp; tiền công</button></section>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Báo cáo ChatGPT hằng ngày</h2><p id="wtBriefStamp">Chưa có báo cáo AI được lưu.</p></div><button class="button outline" data-page="work">Mở điều phối AI</button></div><div id="wtBrief"></div></section>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Lịch sử giám sát</h2><p>24 lượt gần nhất · lưu trên máy chủ, kể cả lỗi nguồn.</p></div></div><div id="wtHistory"></div></section>
+</section>
+<section class="page" id="page-ledger" hidden>
+ <div class="page-intro op-intro"><div><h1>Sổ vận hành thực tế</h1><p>Ghi nhận nội bộ, đối chiếu ERP và duyệt trước khi cập nhật báo cáo.</p></div><button class="button primary" id="ldReload">Làm mới sổ</button></div>
+ <section class="panel op-source"><div><b>Đối chiếu ERP</b><p id="ldSource">Đang kiểm tra nguồn…</p></div><button class="button outline" data-page="operations">Mở vận hành xưởng</button></section>
+ <div id="ldError" class="op-error" role="alert" hidden></div><div id="ldNotice" class="ld-notice" role="status" hidden></div>
+ <div class="op-kpis op-three" id="ldKpis"></div>
+ <div class="op-tabs" role="tablist" aria-label="Sổ vận hành"><button role="tab" data-ld-tab="material">Kho vật tư</button><button role="tab" data-ld-tab="progress">Tiến độ tổ may</button><button role="tab" data-ld-tab="cost">Giá thành đơn hàng</button></div>
+ <div class="op-subpage" id="ld-material">
+  <section class="panel op-panel"><h2>Ghi phiếu vật tư</h2><p class="op-note">Khai báo tồn đầu từ kiểm kho thật. Nhập/xuất chỉ có hiệu lực sau khi duyệt; không cộng kg với mét.</p>
+  <form class="op-form ld-form" id="ldMatForm">
+   <label>Loại phiếu<select id="ldMove"><option value="opening">Tồn đầu</option><option value="in">Nhập kho</option><option value="out">Xuất theo đơn</option></select></label>
+   <label>Mã vật tư<input id="ldCode" maxlength="40" pattern="[A-Za-z0-9_.-]+" placeholder="VD: VAI-KATE-01" required></label>
+   <label>Tên vật tư<input id="ldName" maxlength="100" required placeholder="Tên, màu hoặc quy cách"></label>
+   <label>Đơn vị<select id="ldUnit"><option>m</option><option>kg</option><option>cái</option><option>bộ</option><option>cuộn</option></select></label>
+   <label id="ldExisting" hidden>Vật tư đã có tồn đầu<select id="ldMaterialSelect"></select></label>
+   <label id="ldOutOrderWrap" hidden>Mã đơn ERP<select id="ldOutOrder"></select></label>
+   <label>Số lượng<input id="ldMatQty" type="number" min="0" max="1000000" step=".001" required placeholder="SL kiểm đếm"></label>
+   <label>Ngày ghi nhận<input id="ldMatDay" type="date" required></label>
+   <label class="ld-span">Chứng từ / ghi chú<input id="ldMatNote" maxlength="240" placeholder="Mã phiếu hoặc tham chiếu"></label>
+   <button class="button primary ld-submit" type="submit" disabled>Lưu phiếu nháp</button>
+  </form><p id="ldMatHint" class="op-note"></p></section>
+  <section class="panel op-panel"><h2>Tồn vật tư đã duyệt</h2><p class="op-note">Sổ Office riêng, không phải tồn kho ERP. Chưa khai báo tồn đầu thì chưa xác định được số dư.</p><div id="ldBalances" class="op-empty">Đang kiểm tra…</div></section>
+ </div>
+ <div class="op-subpage" id="ld-progress" hidden>
+  <section class="panel op-panel"><h2>Ghi nhận sản lượng công đoạn</h2><p class="op-note">Mỗi phiếu ghi một công đoạn, một tổ, một mã đơn và ngày thực tế. Không cộng số lượng cắt, may, hoàn thiện thành tổng sản phẩm.</p>
+  <form id="ldProgressForm" class="op-form ld-form">
+   <label>Mã đơn ERP<select id="ldProgOrder" required></select></label><label>Công đoạn<select id="ldStage"><option value="cut">Cắt</option><option value="sewing">May</option><option value="finish">Hoàn thiện</option><option value="defect">Hàng lỗi</option></select></label>
+   <label>Tổ / chuyền<input id="ldTeam" maxlength="70" placeholder="VD: Tổ may 1" required></label><label>Số lượng thực tế<input id="ldProgQty" type="number" min="1" max="1000000" step="1" required></label>
+   <label>Giờ công (tùy chọn)<input id="ldHours" type="number" min=".01" max="24" step=".01"></label><label>Ngày ghi nhận<input id="ldProgDay" type="date" required></label>
+   <label class="ld-span">Ghi chú<input id="ldProgNote" maxlength="240"></label><button class="button primary ld-submit" type="submit" disabled>Lưu tiến độ nháp</button>
+  </form><p id="ldProgHint" class="op-note"></p></section>
+  <section class="panel op-panel"><div class="op-heading"><div><h2>Sản lượng theo ngày</h2><p>Chỉ tính bản ghi đã duyệt.</p></div><label class="ld-day-filter">Ngày báo cáo <input id="ldReportDay" type="date"></label></div><div id="ldStageKpis" class="op-small-stats"></div><div id="ldTeamRows"></div></section>
+ </div>
+ <div class="op-subpage" id="ld-cost" hidden>
+  <section class="panel op-panel"><h2>Ghi chi phí từng mã đơn</h2><p class="op-note">Ghi đủ 9 khoản thực tế, đơn vị VND. Nhập 0 chỉ khi khoản đó không phát sinh. Không cộng với bảng Arden_ChiPhi của ERP để tránh trùng.</p>
+  <form id="ldCostForm" class="op-cost-form ld-form">
+   <div class="op-form"><label>Mã đơn ERP<select id="ldCostOrder" required></select></label><label>Ngày ghi nhận<input id="ldCostDay" type="date" required></label><div class="op-result" id="ldOrderRef">Chọn mã đơn.</div></div>
+   <div id="ldCostParts" class="op-form"></div>
+   <div class="op-result" id="ldCostSum">Chưa đủ khoản chi phí.</div>
+   <label class="ld-check"><input id="ldFinal" type="checkbox" disabled> Đã ghi đủ chi phí thực tế, chốt đơn đã giao</label>
+   <label>Tham chiếu chứng từ<input id="ldCostNote" maxlength="240" placeholder="Phiếu chi, hóa đơn, bảng lương…"></label>
+   <p id="ldCostHint" class="op-note"></p><button class="button primary ld-submit" type="submit" disabled>Lưu chi phí nháp</button>
+  </form></section>
+  <section class="panel op-panel"><h2>Giá thành &amp; lợi nhuận đã duyệt</h2><p class="op-note">Lợi nhuận nội bộ trước VAT = doanh thu thực tế W của ERP − chi phí do chủ xưởng duyệt; chỉ hiện khi đối chiếu còn mới và khớp. Không phải báo cáo kế toán đã kiểm toán.</p><div id="ldCosts"></div></section>
+ </div>
+ <section class="panel op-panel"><div class="op-heading"><div><h2>Nhật ký và phê duyệt</h2><p>Nháp chưa ảnh hưởng báo cáo. Hủy phải có lý do, không xóa dấu vết.</p></div><div class="op-controls"><select aria-label="Lọc trạng thái" id="ldState"><option value="all">Mọi trạng thái</option><option value="draft">Nháp</option><option value="approved">Đã duyệt</option><option value="voided">Đã hủy</option></select><input aria-label="Tìm bản ghi" id="ldSearch" type="search" placeholder="Tìm mã, tổ, ghi chú…"></div></div><div id="ldHistory"></div></section>
+ <dialog id="ldDialog" class="ld-dialog"><h2 id="ldDialogTitle">Xác nhận</h2><p id="ldDialogSummary"></p><label id="ldReasonWrap" hidden>Lý do hủy<textarea id="ldReason" rows="3" maxlength="240" placeholder="Nêu lý do thay đổi…"></textarea></label><p id="ldDialogError" class="op-error" role="alert" hidden></p><div class="ld-actions"><button id="ldCancel" class="button outline">Quay lại</button><button id="ldConfirm" class="button primary">Xác nhận</button></div></dialog>
+</section>
+<section class="page" id="page-operations" hidden>
+  <div class="page-intro op-intro"><div><h1>Quản lý vận hành xưởng</h1><p>Lệnh sản xuất, nguyên phụ liệu và giá thành theo dữ liệu ERP đã xác minh.</p></div><div class="ld-actions"><button class="button outline" data-page="ledger">Mở sổ vận hành</button><button class="button primary" id="opRefresh">Đọc ERP thực tế</button></div></div>
+  <section class="panel op-source"><div><b>ERP · Bản sao quản lý đơn hàng</b><p id="opStamp">Chưa đọc</p></div><a class="button outline" href="https://docs.google.com/spreadsheets/d/SAMPLE_ERP_SHEET_ID/edit" target="_blank" rel="noopener">Mở bảng nguồn</a><details><summary>Phạm vi và nguyên tắc đọc</summary><p id="opCoverage"></p><ul class="op-flags" id="opNotes"></ul></details></section>
+  <div class="op-error" id="opError" role="status" hidden></div><a id="opConnect" class="button outline" href="/signin-with-chatgpt?return_to=%2F%23operations" target="_top" hidden>Kết nối quyền đọc</a>
+  <div id="opKpis" class="op-kpis"></div><p class="op-source-warning" id="opFlags"></p>
+  <div class="op-tabs" role="tablist" aria-label="Phân hệ vận hành"><button role="tab" data-op-tab="production">Sản xuất</button><button role="tab" data-op-tab="materials">Nguyên phụ liệu</button><button role="tab" data-op-tab="costs">Giá thành &amp; lợi nhuận</button></div>
+  <div class="op-subpage" id="op-production">
+    <section class="panel op-panel"><div class="op-heading"><div><h2>Đơn hàng &amp; tiến độ</h2><p id="opOrderCount">Chưa đọc nguồn</p></div><div class="op-controls"><input id="opOrderSearch" type="search" placeholder="Tìm mã, sản phẩm…" aria-label="Tìm đơn"><select id="opOrderFilter" aria-label="Lọc tiến độ"><option value="open">Chưa hoàn tất</option><option value="priority">Ưu tiên sát/quá hạn</option><option value="all">Tất cả đơn</option><option value="closed">Đã giao</option></select></div></div><div id="opOrders"></div><div class="op-pager"><button class="button outline" id="opPrev">Trước</button><button class="button outline" id="opNext">Sau</button></div></section>
+    <section class="panel op-panel"><div class="op-heading"><div><h2>Lệnh sản xuất</h2><p id="opPlanNote">Chưa đọc nguồn</p></div></div><div id="opPlanRows"></div></section>
+    <section class="panel op-panel"><div class="op-heading"><div><h2>Kịch bản công suất giả định</h2><button class="button outline" data-page="dispatch">Điều phối theo năng suất thực tế</button><p>Kịch bản tham khảo dựa trên lệnh khớp, chưa hoàn tất. Không thay lịch ERP.</p></div></div><form id="opScheduleForm" class="op-form"><label>Ngày bắt đầu<input type="date" id="opStart" required></label><label>Số tổ/chuyền<input type="number" id="opTeams" min="1" max="20" step="1" placeholder="VD: 2" required></label><label>SL/tổ/ngày (giả định)<input type="number" id="opRate" min="1" max="100000" step="1" placeholder="Nhập năng suất" required></label><label class="op-check"><input type="checkbox" id="opIncludeDeposit"> Bao gồm đơn chưa cọc</label><button class="button primary" type="submit">Tính lịch dự kiến</button></form><p class="op-note">Không tính Chủ nhật; mỗi lệnh giao một tổ, năng suất giả định giống nhau. Chưa tính thời gian đổi mẫu, nghỉ lễ, thiếu vải hoặc máy hỏng.</p><div id="opScheduleResult" class="op-result"></div></section>
+    <section class="panel op-panel"><h2>Nhật ký công đoạn GCS</h2><p class="op-note">Dữ liệu riêng từ các bảng cắt, hoàn thành, hàng lỗi; không suy ra năng suất nếu chưa ghi nhận.</p><div id="opEvents" class="op-small-stats"></div><h3>Lệnh GCS</h3><div id="opGcs"></div><h3>Phiếu công đoạn</h3><p class="op-note" id="opEventNote"></p><div id="opEventRows"></div></section>
+  </div>
+  <div class="op-subpage" id="op-materials" hidden>
+    <div class="op-kpis op-three" id="opMaterialStats"></div>
+    <section class="panel op-panel"><h2>Nhu cầu theo chất liệu</h2><p class="op-note">SL sản phẩm theo lệnh đang mở, không phải lượng vải/kg/mét. Tính cả lệnh chưa cọc để tham khảo.</p><div id="opDemand"></div></section>
+    <section class="panel op-panel"><h2>Ước tính nguyên liệu cần chuẩn bị</h2><p class="op-note">Nhập định mức và hao hụt do xưởng xác nhận; chỉ so sánh cùng một đơn vị.</p><form class="op-form" id="opMaterialForm"><label>Số sản phẩm<input type="number" step="1" min="1" max="10000000" id="opMatQty" required placeholder="SL cần may"></label><label>Đơn vị<select id="opMatUnit"><option value="m">m (mét)</option><option value="kg">kg</option><option value="cái">cái</option><option value="bộ">bộ</option><option value="cuộn">cuộn</option></select></label><label>Định mức / SP<input type="number" step="any" min="0.000001" max="100000" id="opMatPer" required placeholder="Nhập định mức"></label><label>Hao hụt (%)<input type="number" step="any" min="0" max="100" value="0" id="opMatWaste" required></label><label>Lượng có sẵn (tùy chọn)<input type="number" step="any" min="0" id="opMatAvailable" placeholder="Nhập nếu đã kiểm kho"></label><button type="submit" class="button primary">Tính nhu cầu</button></form><div class="op-result" id="opMatResult">Chưa tính định mức.</div></section>
+    <section class="panel op-panel"><h2>Phiếu nhận vải thực tế</h2><p class="op-note">Nguồn GCS_NhanVai. Tổng nhận không phải số tồn; không cộng khác đơn vị.</p><div id="opFabricTotals"></div><h3>Chi tiết phiếu</h3><div id="opFabricRows"></div></section>
+    <section class="panel op-panel"><h2>Tồn thành phẩm</h2><p class="op-note">Nguồn GCS_TonKho; không có bảng số dư vải và phụ liệu đã xác minh.</p><div id="opStockRows"></div></section>
+  </div>
+  <div class="op-subpage" id="op-costs" hidden>
+    <div class="op-kpis op-four" id="opCostStats"></div>
+    <section class="panel op-panel"><div class="op-heading"><div><h2>Lợi nhuận theo mã đơn</h2><p id="opCostCount">Chưa đọc nguồn</p></div><div class="op-controls"><input id="opCostSearch" type="search" aria-label="Tìm mã giá thành" placeholder="Tìm mã đơn…"><select id="opCostFilter" aria-label="Lọc chi phí"><option value="all">Tất cả mã</option><option value="missing">Chưa có chi phí</option><option value="review">Cần rà soát</option><option value="reconciled">Đã đối chiếu</option></select></div></div><div id="opCostRows"></div><div class="op-pager"><button class="button outline" id="opCostPrev">Trước</button><button class="button outline" id="opCostNext">Sau</button></div></section>
+    <section class="panel op-panel" id="opCostDetailPanel" hidden><div class="op-heading"><div><h2 id="opSelectedCode">Chi tiết đơn</h2><p>Doanh thu trước VAT và dữ liệu chi phí theo ERP.</p></div><button class="button outline" id="opCostJob">Chuẩn bị việc AI</button></div><div id="opCostDetail"></div><h3>Kịch bản tính giá thành</h3><p class="op-note">Không phải lợi nhuận thực tế. Các khoản chưa biết không được coi bằng 0.</p><form id="opCostForm" class="op-cost-form"><label>Cơ sở doanh thu<select id="opCostBasis" required></select></label><div id="opCostParts" class="op-form"></div><button class="button primary" type="submit">Tính lợi nhuận ước tính</button></form><div id="opCostResult" class="op-result"></div></section>
+  </div>
+</section>
+<section class="page" id="page-erp" hidden>
+ <div class="page-intro"><div><div class="eyebrow">DỮ LIỆU DOANH NGHIỆP</div><h1>Trung tâm dữ liệu ERP</h1><p>Đọc trực tiếp bản sao Google Sheets và lập báo cáo kiểm tra theo quy tắc.</p></div><span class="status-pill idle"><span class="dot green"></span> Chỉ đọc</span></div>
+ <div class="erp-source panel"><div class="source-icon">GS</div><div class="source-name"><b>Copy of FULL QuanLyDonHang_v8.5 sỉ - lẻ 2026</b><span id="erpState">Chưa đọc dữ liệu trong phiên này</span></div><a class="button outline" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/SAMPLE_ERP_SHEET_ID/edit">Mở Google Sheets</a></div>
+ <div class="erp-layout"><section class="panel erp-control"><h2>Chọn báo cáo</h2><p>Chọn nghiệp vụ, hệ thống sẽ giao cho các vai trò phù hợp.</p><div id="erpReportList" class="erp-reports"></div><label for="erpOrder">Mã đơn (không bắt buộc)</label><input id="erpOrder" placeholder="Ví dụ DN68" maxlength="30" autocomplete="off"><div id="erpAssigned" class="erp-assigned"></div><button class="button primary fullwidth" id="runERP"><span data-icon="play"></span> Đọc và lập báo cáo</button><div class="erp-safety"><span data-icon="shield"></span><span>Không ghi sheet, không gửi báo cáo cho AI bên ngoài. Báo cáo theo quy tắc, không cần API trả phí.</span></div></section>
+ <section class="panel erp-result"><div class="panel-header"><div class="panel-title"><h2 id="erpReportTitle">Báo cáo ERP</h2><span id="erpTime">Chưa có kết quả</span></div><button class="button outline" id="exportERP" disabled><span data-icon="download"></span> Xuất CSV</button></div><div id="erpError" hidden></div><div id="erpOutput"><div class="erp-empty"><span data-icon="grid"></span><h3>Chọn báo cáo để bắt đầu</h3><p>Mỗi lần chạy đọc lại nguồn thật. Số liệu không lấy từ dữ liệu mô phỏng.</p></div></div></section></div>
+ </section>
+<section class="page" id="page-crm" hidden>
+<div class="page-intro"><div><h1>Kinh doanh &amp; CRM</h1><p>Sàng lọc khách hàng tiềm năng và chuẩn bị liên hệ cho xưởng may Arden.</p></div><button class="button primary" id="crmLoad">Đọc CRM</button></div>
+<div class="panel crm-panel"><div class="panel-header"><div class="panel-title"><h2>Khách hàng tiềm năng</h2><span id="crmStatus" role="status">Chưa đọc dữ liệu Google Sheets trong phiên này.</span></div><a class="text-btn" href="https://docs.google.com/spreadsheets/d/SAMPLE_CRM_SHEET_ID/edit" target="_blank" rel="noopener noreferrer">Mở bảng nguồn</a></div>
+<div class="crm-metrics" id="crmMetrics"><div><small>Doanh nghiệp</small><b>—</b></div><div><small>Ưu tiên cao</small><b>—</b></div><div><small>Email đúng định dạng</small><b>—</b></div><div><small>Có số điện thoại</small><b>—</b></div><div><small>Chưa liên hệ theo CRM</small><b>—</b></div></div>
+<div class="crm-toolbar"><input id="crmSearch" placeholder="Tìm theo tên, ngành, khu vực…" aria-label="Tìm khách hàng"><select id="crmPriority" aria-label="Mức ưu tiên"><option value="">Mọi ưu tiên</option><option>Cao</option><option>Trung bình</option><option>Cần sàng lọc</option></select><select id="crmEmailFilter" aria-label="Có email"><option value="">Tất cả liên hệ</option><option value="yes">Có email</option></select></div>
+<div class="crm-table-wrap"><table class="crm-table"><thead><tr><th>Doanh nghiệp</th><th>Ưu tiên / trạng thái</th><th>Liên hệ công khai</th><th>Thao tác</th></tr></thead><tbody id="crmRows"><tr><td colspan="4">Bấm Đọc CRM để xem dữ liệu thật.</td></tr></tbody></table></div><div class="crm-pager"><span id="crmCount">—</span><button class="button outline" id="crmPrev" disabled>Trước</button><button class="button outline" id="crmNext" disabled>Sau</button></div></div>
+<div class="crm-split"><div class="panel crm-panel"><div class="panel-header"><div class="panel-title"><h2>Gmail doanh nghiệp</h2><span id="gmailStatus" role="status">Chưa kiểm tra tài khoản trong phiên này.</span></div><button class="button outline" id="gmailLoad">Kiểm tra Gmail</button></div><div class="crm-content"><b>office@example.invalid</b><p id="gmailCount">Chỉ kiểm tra tài khoản và số bản nháp hiện có. Không đọc thư hoặc gửi email.</p></div></div>
+<div class="panel crm-panel"><div class="panel-header"><div class="panel-title"><h2>Chuẩn bị thư chào hàng</h2><span>Đội kinh doanh · Bản nháp theo mẫu, chưa gửi</span></div></div><div class="crm-content crm-form"><label>Người nhận<input id="crmRecipient" readonly placeholder="Chọn doanh nghiệp từ CRM"></label><label>Tiêu đề<input id="crmSubject" placeholder="Tiêu đề thư"></label><label>Nội dung<textarea id="crmBody" rows="7" placeholder="Chọn Soạn nháp ở danh sách trên." ></textarea></label><button class="button primary" id="crmCopy" disabled>Sao chép bản nháp</button><p id="crmDraftStatus">Kiểm tra địa chỉ, nguồn và nội dung trước khi gửi. Chưa lưu vào Gmail.</p></div></div></div>
+<div class="panel crm-panel"><div class="panel-header"><div class="panel-title"><h2>Tìm khách mới với Clay</h2><span id="clayStatus" role="status">Thời trang và Local Brand · TP.HCM · cần sàng lọc</span></div><button class="button primary" id="clayLoad">Tìm doanh nghiệp</button></div><div class="crm-content"><p>Chỉ tìm trong một trang kết quả, lọc địa bàn do Clay ghi và đối chiếu tên/tên miền với CRM đã đọc. Không tự lấy thêm email, nhập CRM hay liên hệ.</p><div class="crm-table-wrap"><table class="crm-table"><thead><tr><th>Doanh nghiệp</th><th>Địa bàn</th><th>Ngành</th><th>Đối chiếu CRM</th></tr></thead><tbody id="clayRows"><tr><td colspan="4">Chưa tìm kiếm trong phiên này.</td></tr></tbody></table></div></div></div>
+</section>
+<section class="page" id="page-marketing" hidden>
+<div class="page-intro"><div><h1>Marketing &amp; SEO</h1><p>Theo dõi hai website, TikTok và giao việc nội dung cho AI.</p></div><button class="button outline" id="mkRefresh">Làm mới báo cáo &amp; nhiệm vụ</button></div>
+<div class="mk-safe"><span data-icon="shield"></span><div><b>Chỉ đọc và soạn nội dung</b><p>WordPress và TikTok không bị sửa. Nội dung ChatGPT lưu trong Office để chủ xưởng duyệt; không tự xuất bản. Đọc trực tiếp cần cấp quyền kết nối của phiên đăng nhập.</p></div></div>
+<div class="panel mk-report"><div class="panel-header"><div class="panel-title"><h2>Báo cáo Marketing của ChatGPT</h2><span id="mkReportStatus" role="status">Đang kiểm tra kho báo cáo...</span></div><span id="mkReportDate" class="mk-meta">—</span></div><div id="mkReportBody" class="mk-body"><p>Chưa có báo cáo xác nhận.</p></div></div>
+<div class="mk-channels">
+<article class="panel mk-channel" data-mk-channel="arden"><div class="mk-channel-head"><div class="mk-logo wp">W</div><div><h2>ardenstyle.vn</h2><p>Local Brand · kỹ thuật may mẫu</p></div><a href="https://ardenstyle.vn" target="_blank" rel="noopener noreferrer" class="mk-link">Mở web</a></div><div class="mk-channel-body"><p id="mk-arden-status" class="mk-meta" role="status">Chưa đọc trực tiếp trong phiên này.</p><div id="mk-arden-data" class="mk-read-empty">Bấm Đọc WordPress để xem bài mới, ảnh đại diện và dữ liệu Rank Math được trả về.</div><div id="mk-arden-audit" class="mk-audit"><small>SEO Lighthouse · trang chủ mobile</small><strong>—</strong></div><div class="mk-channel-actions"><button class="button primary" data-mk-read="arden">Đọc WordPress</button><button class="button outline" data-mk-audit="arden">Kiểm tra SEO</button></div></div></article>
+<article class="panel mk-channel" data-mk-channel="giatot"><div class="mk-channel-head"><div class="mk-logo wp">W</div><div><h2>xuongmaygiatot.vn</h2><p>Khách đặt may · tư vấn và báo giá</p></div><a href="https://xuongmaygiatot.vn" target="_blank" rel="noopener noreferrer" class="mk-link">Mở web</a></div><div class="mk-channel-body"><p id="mk-giatot-status" class="mk-meta" role="status">Chưa đọc trực tiếp trong phiên này.</p><div id="mk-giatot-data" class="mk-read-empty">Bấm Đọc WordPress để xem bài mới, ảnh đại diện và dữ liệu Rank Math được trả về.</div><div id="mk-giatot-audit" class="mk-audit"><small>SEO Lighthouse · trang chủ mobile</small><strong>—</strong></div><div class="mk-channel-actions"><button class="button primary" data-mk-read="giatot">Đọc WordPress</button><button class="button outline" data-mk-audit="giatot">Kiểm tra SEO</button></div></div></article>
+<article class="panel mk-channel" data-mk-channel="tiktok"><div class="mk-channel-head"><div class="mk-logo tt">TT</div><div><h2>@xuongmayarden</h2><p>Video sản phẩm · quy trình xưởng</p></div><a href="https://www.tiktok.com/@xuongmayarden" target="_blank" rel="noopener noreferrer" class="mk-link">Mở kênh</a></div><div class="mk-channel-body"><p id="mk-tiktok-status" class="mk-meta" role="status">Chưa đọc trực tiếp trong phiên này.</p><div id="mk-tiktok-data" class="mk-read-empty">Bấm Đọc TikTok để kiểm tra hồ sơ, chỉ số tài khoản và video gần đây.</div><div class="mk-policy">Không tự đăng video. Gói Upload-Post và quyền đăng được kiểm tra riêng. <a href="https://www.upload-post.com/pricing/" target="_blank" rel="noopener noreferrer">Xem gói dịch vụ</a></div><div class="mk-channel-actions"><button class="button primary" data-mk-read="tiktok">Đọc TikTok</button></div></div></article>
+</div>
+<div class="mk-detail-grid"><article class="panel mk-panel"><div class="panel-header"><div class="panel-title"><h2>Bài viết &amp; video gần đây</h2><span>Danh sách trực tiếp, không phải tổng số</span></div><select id="mkContentChannel" aria-label="Kênh nội dung"><option value="arden">ardenstyle.vn</option><option value="giatot">xuongmaygiatot.vn</option><option value="tiktok">TikTok</option></select></div><div id="mkContentBody" class="mk-body"><p>Đọc một kênh ở phía trên để xem nội dung.</p></div></article>
+<article class="panel mk-panel"><div class="panel-header"><div class="panel-title"><h2>Giao việc nội dung</h2><span>Nhóm AI chuyên môn và kiểm duyệt</span></div></div><form id="mkJobForm" class="mk-body mk-form"><label>Kênh<select id="mkJobChannel"><option value="arden">ardenstyle.vn — SEO Local Brand</option><option value="giatot">xuongmaygiatot.vn — SEO khách đặt may</option><option value="tiktok">TikTok — kịch bản &amp; caption</option></select></label><div id="mkJobPlan" class="mk-plan"></div><label>Tên công việc<input id="mkJobTitle" required maxlength="120" placeholder="Ví dụ: Bài SEO về bo cổ áo polo"></label><label>Yêu cầu<textarea id="mkJobInstructions" required maxlength="2500" rows="5" placeholder="Sản phẩm, đối tượng, từ khóa, yêu cầu ảnh và CTA…"></textarea></label><label>Ngày dự kiến bàn giao (không phải lịch đăng)<input type="date" id="mkJobDue"></label><button type="submit" class="button primary">Lưu nhiệm vụ chờ duyệt</button><p id="mkJobStatus" class="mk-meta" role="status">Sau khi duyệt, ChatGPT có thể nhận và nộp nội dung vào Office.</p></form></article></div>
+<div class="panel mk-panel"><div class="panel-header"><div class="panel-title"><h2>Hàng đợi Marketing</h2><span id="mkQueueStatus">Chưa tải.</span></div><button class="button outline" id="mkCopyPrompt">Sao chép yêu cầu ChatGPT</button><select id="mkJobFilter" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="draft">Chờ duyệt yêu cầu</option><option value="queued">Đã duyệt, chờ AI</option><option value="processing">Đang xử lý</option><option value="review">Chờ duyệt kết quả</option><option value="accepted">Đã nghiệm thu</option></select></div><div id="mkJobs" class="mk-body"><p>Chưa tải công việc.</p></div></div>
+</section>
+<section class="page" id="page-work" hidden>
+<div class="page-intro"><div><h1>Trung tâm điều phối AI</h1><p>Phân công phòng ban, duyệt nhiệm vụ và xem báo cáo ChatGPT được lưu trực tuyến.</p></div><button class="button outline" id="reloadWork"><span data-icon="reset"></span> Làm mới</button></div>
+<div class="work-notice"><span data-icon="shield"></span><div><b>ChatGPT · phân tích chỉ đọc</b><p>Không cần khóa API cho phương án ChatGPT. Không tự sửa đơn, gửi email hoặc xuất hóa đơn. Báo cáo xuất hiện sau khi ChatGPT đọc nguồn và lưu kết quả. Yêu cầu mới phải được chủ xưởng duyệt.</p></div></div>
+<div id="workError" class="erp-error" hidden></div>
+<div id="workStats" class="work-stats" aria-label="Tiến độ điều phối"><button class="work-stat" data-work-filter="draft"><span>Chờ duyệt</span><strong id="flowDraft">—</strong></button><button class="work-stat" data-work-filter="queued"><span>Đã duyệt</span><strong id="flowQueued">—</strong></button><button class="work-stat" data-work-filter="processing"><span>Đang xử lý</span><strong id="flowProcessing">—</strong></button><button class="work-stat" data-work-filter="review"><span>Chờ nghiệm thu</span><strong id="flowReview">—</strong></button><button class="work-stat" data-work-filter="accepted"><span>Đã nghiệm thu</span><strong id="flowAccepted">—</strong></button></div>
+<div class="work-grid">
+<section class="panel work-card"><div class="panel-header"><div class="panel-title"><h2>Báo cáo gốc theo ngày</h2><span id="briefStamp">Chưa xác minh</span></div><select id="briefDate" aria-label="Lịch sử báo cáo" hidden></select></div><div id="dailyBrief"><div class="empty"><b>Chưa có báo cáo được lưu</b>Không hiển thị dữ liệu mẫu.</div></div></section>
+<section class="panel work-card"><div class="panel-header"><div class="panel-title"><h2>Giao việc đọc ERP</h2><span>Lưu nháp → duyệt → phân tích → nghiệm thu</span></div></div><form id="officeJobForm" class="work-form"><label for="jobTitle">Tên nhiệm vụ ERP · V10</label><input id="jobTitle" required maxlength="114" placeholder="Ví dụ: Rà soát công nợ hôm nay"><label for="jobRole">Vai trò phụ trách</label><select id="jobRole"></select><label for="jobPriority">Mức ưu tiên</label><select id="jobPriority"><option value="normal">Bình thường</option><option value="urgent">Ưu tiên cao</option></select><label for="jobRequest">Yêu cầu phân tích</label><textarea id="jobRequest" required maxlength="2000" rows="5" placeholder="Nêu rõ nội dung cần kiểm tra. Không nhập mật khẩu hoặc khóa API."></textarea><p class="give-info">Office thêm dấu “V10 · ” vào tên để lượt giám sát hằng giờ nhận đúng việc sau khi anh duyệt.</p><div id="jobFeedback" role="status" hidden></div><button class="button primary fullwidth" type="submit" id="createOfficeJob"><span data-icon="plus"></span> Tạo yêu cầu chờ duyệt</button><p class="muted">Giám đốc AI phân công nhóm chuyên môn theo vai trò. Anh duyệt yêu cầu ở danh sách bên dưới trước khi ChatGPT nhận việc.</p><button class="button outline fullwidth" type="button" id="copyWorkPrompt"><span data-icon="copy"></span> Sao chép yêu cầu chạy ngay</button></form></section>
+</div>
+<section class="panel work-card work-queue"><div class="panel-header"><div class="panel-title"><h2>Nhiệm vụ trên máy chủ</h2><span id="queueStamp">Chưa xác minh</span></div><select id="workFilter" aria-label="Lọc trạng thái công việc"><option value="all">Tất cả</option><option value="draft">Chờ duyệt</option><option value="queued">Đã duyệt</option><option value="processing">Đang xử lý</option><option value="review">Chờ nghiệm thu</option><option value="accepted">Đã nghiệm thu</option><option value="cancelled">Đã hủy</option></select></div><div id="officeQueue"><div class="empty">Đang chờ đồng bộ.</div></div></section>
+</section>
+<section class="page" id="page-tasks" hidden><div class="page-intro"><div><h1>Nhiệm vụ</h1><p>Việc ERP và Marketing được lưu trên Office. Các mục mô phỏng chỉ có trên thiết bị này.</p></div><div class="work-actions give-tools"><button type="button" class="button outline" id="reloadTasks">Làm mới</button><button type="button" class="button outline" id="localTask">Mô phỏng hoặc dùng API</button><button class="button primary task-create"><span data-icon="plus"></span> Giao nhiệm vụ</button></div></div><p id="tasksSync" role="status"></p><div class="panel"><div class="panel-header"><div class="filters"><button data-filter="all" class="filter active">Tất cả</button><button data-filter="draft" class="filter">Chờ duyệt</button><button data-filter="queued" class="filter">Chờ AI</button><button data-filter="running" class="filter">Đang xử lý</button><button data-filter="review" class="filter">Chờ nghiệm thu</button><button data-filter="done" class="filter">Hoàn thành</button><button data-filter="error" class="filter">Lỗi</button></div><input id="taskSearch" placeholder="Tìm nhiệm vụ…" aria-label="Tìm nhiệm vụ"></div><div id="allTasks"></div></div></section>
+<section class="page" id="page-agents" hidden><div class="page-intro"><div><h1>Đội ngũ AI</h1><p>17 vai trò chuyên môn cùng làm việc trong một hệ thống.</p></div></div><div class="agent-grid standalone" id="allAgents"></div></section>
+<section class="page" id="page-logs" hidden><div class="page-intro"><div><h1>Nhật ký hoạt động</h1><p>Theo dõi lịch sử giao việc và kết quả xử lý trên trình duyệt này.</p></div><button class="button outline" id="exportLog"><span data-icon="download"></span> Xuất nhật ký</button></div><div class="panel" id="logsList"></div></section>
+<section class="page" id="page-connections" hidden><div class="page-intro"><div><h1>Kết nối hệ thống</h1><p>AI chỉ thực hiện tác vụ thực tế sau khi được cấp quyền phù hợp.</p></div><button class="button outline" id="refreshConnection"><span data-icon="reset"></span> Kiểm tra lại</button></div>
+<div class="connection-notice"><span data-icon="shield"></span><div><b>Quyền truy cập được kiểm soát</b><p>V7 tổng hợp báo cáo điều hành và cảnh báo; V6 kết nối WordPress, SEO Lighthouse, TikTok và giao việc Marketing chỉ đọc; giữ CRM, Gmail, Clay và bản sao ERP bằng Google Sheets với quyền chỉ đọc và tạo báo cáo kiểm tra theo quy tắc. API AI vẫn cần cấp quyền riêng; không sửa dữ liệu, gửi email hoặc phát hành VAT. Nhật ký nhiệm vụ V2 lưu trên trình duyệt; công việc ChatGPT trong Điều phối AI được lưu trên máy chủ.</p></div></div>
+<div class="connection-grid" id="connectionCards"></div>
+<div class="panel guide"><h2>Tiếp theo để vận hành AI thực tế</h2><ol><li>Kết nối OpenAI Developers và cấp quyền tạo khóa API riêng cho dự án.</li><li>Thiết lập khóa API và model trong phần Secrets của máy chủ. Không dán khóa vào giao diện này.</li><li>Kiểm tra kết nối rồi chuyển sang chế độ AI thực tế khi giao việc. API có thể tính phí.</li><li>Kết nối từng hệ thống doanh nghiệp với quyền đọc trước; thao tác ghi cần phê duyệt riêng.</li></ol></div></section>
+</main>
+<nav class="ws-dock" aria-label="Lối tắt trên điện thoại">
+ <button data-page="cockpit"><span data-icon="grid"></span>Hôm nay</button>
+ <button data-page="workshop"><span data-icon="activity"></span>Kế hoạch</button>
+ <button data-page="overview"><span data-icon="factory"></span>Văn phòng</button>
+ <button data-page="work"><span data-icon="brief"></span>Giao việc</button>
+ <button data-page="watch"><span data-icon="alert"></span>Giám sát</button>
+</nav>
+<footer class="main-footer"><span>Arden AI Office · V30</span><span>Không gian riêng tư · ARDEN</span></footer>
+</div>
+</div>
+<dialog id="giveDialog" class="dialog" aria-labelledby="giveHeading">
+ <div class="dialog-head"><div><h2 id="giveHeading">Giao nhiệm vụ</h2><p>ChatGPT · Lưu trong Arden AI Office</p></div><button id="giveClose" class="icon-btn" type="button" aria-label="Đóng">×</button></div>
+ <form id="giveForm">
+  <label for="giveRole">Nhân viên phụ trách</label><select id="giveRole"></select>
+  <label for="giveText">Nội dung nhiệm vụ</label>
+  <textarea id="giveText" maxlength="2000" rows="5" placeholder="Ví dụ: Đối chiếu tiến độ đơn DN72 và đề xuất bước tiếp theo." required></textarea>
+  <div id="giveSite"><label for="giveChannel">Website</label><select id="giveChannel"><option value="arden">ardenstyle.vn</option><option value="giatot">xuongmaygiatot.vn</option></select></div>
+  <div id="giveLevel"><label for="givePriority">Mức ưu tiên</label><select id="givePriority"><option value="normal">Bình thường</option><option value="urgent">Ưu tiên cao</option></select></div>
+  <p class="give-info" id="giveHelp"></p>
+  <div class="dialog-actions"><button class="button outline" type="button" id="giveBack">Hủy</button><button class="button primary" type="submit">Xem lại nhiệm vụ</button></div>
+ </form>
+ <div id="giveReview" hidden>
+  <h3 id="giveWho"></h3><p id="giveScope"></p><p id="giveContent"></p><p class="give-info" id="giveWhen"></p>
+  <div class="dialog-actions"><button type="button" id="giveEdit" class="button outline">Sửa lại</button><button type="button" id="giveOK" class="button primary">Duyệt &amp; giao việc</button></div>
+ </div>
+ <div id="giveReceipt" hidden><h3 id="giveStage"></h3><p id="giveNext"></p><code id="giveNumber"></code>
+ <div class="dialog-actions"><button type="button" class="button outline" id="giveDone">Đóng</button><button type="button" class="button primary" id="giveDetail">Xem nhiệm vụ</button></div></div>
+ <p id="giveError" role="alert" hidden></p>
+</dialog>
+<dialog id="taskDialog" class="dialog"><form id="taskForm"><div class="dialog-head"><div><h2>Mô phỏng hoặc dùng API</h2><p>Kết quả chỉ lưu trên thiết bị này. Dùng Giao nhiệm vụ để đưa vào hàng đợi Office.</p></div><button type="button" data-close="taskDialog" class="icon-btn" aria-label="Đóng">×</button></div><label for="taskInput">Nội dung nhiệm vụ</label><textarea required maxlength="6000" id="taskInput" rows="5" placeholder="Ví dụ: Lập kế hoạch 3 bài SEO về áo polo và soạn email giới thiệu năng lực xưởng."></textarea><div class="examples"><button type="button" data-example="Lập kế hoạch 3 bài SEO về áo polo đồng phục cho ardenstyle.vn.">Kế hoạch SEO</button><button type="button" data-example="Soạn email chào hàng lịch sự cho local brand tại TP.HCM.">Chào hàng</button><button type="button" data-example="Lập danh sách các dữ liệu cần kiểm tra công nợ và tiền cọc các đơn hàng.">Kiểm tra công nợ</button></div><label for="taskAgent">Phân công</label><select id="taskAgent"><option value="auto">Tự động điều phối (tối đa 3 AI)</option></select><label>Chế độ thực hiện</label><div class="mode-choices"><label class="choice"><input type="radio" name="mode" value="demo" checked><div><b>Mô phỏng</b><small>Không gọi API, minh họa quy trình.</small></div></label><label class="choice" id="realChoice"><input type="radio" name="mode" value="real" disabled><div><b>AI thực tế</b><small id="realHelp">Chưa cấu hình API</small></div></label></div><div id="erpAIOption" hidden><label class="consent"><input type="checkbox" id="erpAIUse"> Dùng thêm báo cáo ERP tổng hợp (chỉ số liệu tổng, không gửi mã hoặc tên khách)</label><select id="erpAIReport" disabled></select><label class="consent" id="erpAIConsentLabel" hidden><input type="checkbox" id="erpAIConsent"> Đồng ý gửi số liệu tổng hợp ERP cho OpenAI.</label></div><label class="consent" id="consentLine" hidden><input type="checkbox" id="consent"> Tôi đồng ý gửi nội dung nhiệm vụ cho OpenAI và sử dụng API có thể phát sinh chi phí.</label><div class="dialog-erp"><button type="button" id="goERPTask" class="button outline fullwidth"><span data-icon="calculator"></span> Hoặc đọc ERP thật (không cần API AI)</button></div><div class="dialog-actions"><button type="button" class="button outline" data-close="taskDialog">Hủy</button><button type="submit" class="button primary"><span data-icon="play"></span> Bắt đầu</button></div></form></dialog>
+<dialog id="resultDialog" class="dialog result-dialog"><div class="dialog-head"><div><h2>Chi tiết nhiệm vụ</h2><p id="resultSubtitle"></p></div><button class="icon-btn" data-close="resultDialog" aria-label="Đóng">×</button></div><div id="resultBody"></div><div class="dialog-actions"><button class="button outline" id="copyResult"><span data-icon="copy"></span> Sao chép</button><button class="button primary" data-close="resultDialog">Đóng</button></div></dialog>
+<div id="toast" role="status"></div>
+<dialog id="staffTalk" aria-labelledby="talkName">
+ <div class="talkHead"><div id="talkPhoto"></div><div><small id="talkRoom"></small><h2 id="talkName"></h2></div>
+ <button class="icon-btn" aria-label="Đóng trao đổi" data-close="staffTalk" type="button">×</button></div>
+ <div class="talkTabs" role="group" aria-label="Chọn nội dung">
+  <button type="button" id="talkNow" aria-pressed="true">Trò chuyện</button>
+  <button type="button" id="talkSaved" aria-pressed="false">Việc đã giao</button>
+ </div>
+ <div id="talkLog" role="log" aria-live="polite" tabindex="0"></div>
+ <div id="talkJobs" hidden tabindex="0"></div>
+ <div id="talkQuick"></div>
+ <form id="talkForm">
+  <textarea id="talkText" maxlength="900" rows="2" aria-label="Nội dung trao đổi" placeholder="Hỏi hoặc ra lệnh cho nhân viên…"></textarea>
+  <div class="talkActions"><button type="button" class="button outline" id="talkDraft">Giao việc</button><button type="submit" class="button primary" id="talkSend">Gửi</button></div>
+  <small id="talkPolicy">Enter để gửi, Shift + Enter để xuống dòng. Chỉ giao việc khi anh duyệt.</small>
+ </form>
+ <div id="talkHistoryFoot" hidden><button type="button" class="button outline" id="reloadTalkJobs">Cập nhật</button><button type="button" class="button primary" id="newTalk">Hỏi tiếp</button></div>
+</dialog>
+<script type="module" src="/main.js?v=30.1"></script>
+</body></html>

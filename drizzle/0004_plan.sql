@@ -1,0 +1,1 @@
+ALTER TABLE office_work ADD COLUMN plan_json TEXT NOT NULL DEFAULT '[]';
