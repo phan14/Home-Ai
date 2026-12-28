@@ -75,6 +75,10 @@ assert.match(localAnswer(amap.production,'601 áo trong 3 ngày').text,/1 ngày 
 assert.match(localAnswer(amap.accounting,'100 áo giá 150.000đ, cọc 50%').text,/7\.500\.000/);
 for(const s of ['tra ERP','Giao việc cho AI','DN-7','kiểm tra dn 12','Đơn nào gần hạn','phieu 123','a@example.invalid','0900 000 000','api key','/giao test'])assert(privateOnly(s),s);
 const markup=await readFile('web/index.html','utf8');
+for(const [page,label] of [['work','Duyệt nhiệm vụ'],['executive','Bảng điều hành'],['ledger','Sổ vận hành']]){
+ assert(markup.includes('href="'+base+'#'+page+'">'+label+'</a>'));
+}
+
 assert.match(markup,/<button [^>]*id="chat"[^>]*aria-haspopup="dialog"/);
 assert.match(markup,/<dialog id="talk"/);
 const client=await readFile('web/talk.js','utf8');

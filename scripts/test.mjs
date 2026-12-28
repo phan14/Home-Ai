@@ -926,6 +926,23 @@ await import('./test-studio.mjs');
  const overview=(await callMCP('get_executive_overview')).result.structuredContent.overview;
  for(const [k,n] of [['debt',65137320],['debtRows',10],['revenue',1048749000],['vat',12]])assert.equal(overview.erp?.metrics.find(m=>m.key===k)?.number,n);
  assert.equal(overview.erp.metrics.find(m=>m.key==='vat').label,'Mã đơn AH chưa xuất');
+ // New report labels and timestamp, using synthetic numbers only.
+ const newDaily={...daily,sourceReadAt:new Date(Date.now()+6000).toISOString(),metrics:[
+  {label:'Công nợ theo AE',value:'123.456 đ'},{label:'Dòng AE dương',value:'5'},
+  {label:'Thành tiền thực tế (W)',value:'987.654 đ'},{label:'AH ghi Chưa xuất',value:'4'},
+  {label:'Chưa chốt (K)',value:'8'},{label:'Chưa có SL giao (S)',value:'6'},
+  {label:'Cọc theo AD',value:'12.000 đ'},{label:'VAT (X)',value:'100 đ'},
+  {label:'Tổng gồm VAT (Y)',value:'987.754 đ'},{label:'AE khi đã có SL giao',value:'10.000 đ'},
+  {label:'Cọc có phiếu trong đối chiếu',value:'8.000 đ'},{label:'Số dòng giao khác đặt',value:'3'}
+ ]};
+ assert.equal((await callMCP('save_office_daily_brief',newDaily)).result.structuredContent.saved.id,'DAILY-'+date);
+ const current=(await callMCP('get_executive_overview')).result.structuredContent.overview;
+ for(const [key,n] of [['debt',123456],['debtRows',5],['revenue',987654],['vat',4],['unclosed',8],['undelivered',6],['deposit',12000],['vatAmount',100],['gross',987754],['deliveredDebt',10000],['depositReceipts',8000],['difference',3]]){
+  const m=current.erp.metrics.find(m=>m.key===key);assert.equal(m.number,n);assert.equal(m.readAt,newDaily.sourceReadAt);
+ }
+ assert.equal(current.erp.metrics.find(m=>m.key==='vat').label,'AH ghi Chưa xuất');
+ assert.equal(current.erp.metrics.find(m=>m.key==='cost').number,null);
+
  const job23={id:'JOB-'+crypto.randomUUID(),title:'V10 · Phối hợp xử lý đơn DN1',role:'director',priority:'urgent',request:'Đối chiếu mã DN1 theo nguồn mới, chỉ đọc.'};
  assert.equal((await api('/api/office/job',job23)).status,200);
  assert.equal((await callMCP('claim_office_job',{id:job23.id})).result.isError,true);
@@ -1014,4 +1031,26 @@ await import('./test-studio.mjs');
  assert.equal((await read()).fresh,false);assert.equal((await ok(trial([v]))).fresh,false);
  for(const asset of ['/workshop.js?v=30','/workshop.css?v=30','/office.js?v=30'])assert.equal((await worker.fetch(req(asset),env)).status,200);
  console.log('V29/V30: private aggregate, pause/resume with monitoring live, journal filtering, revision control, stale source, UI assets passed.');
+}
+
+// Owner list exposes older draft and targeted archived job, without changing approvals.
+{
+ const old={id:'JOB-'+crypto.randomUUID(),title:'V10 · Fixture draft',role:'production',request:'Kiểm thử nháp'};
+ const archived={...old,id:'JOB-'+crypto.randomUUID(),title:'Fixture archived'};
+ for(const j of [old,archived])assert.equal((await api('/api/office/job',j)).status,200);
+ assert.equal((await api('/api/office/cancel',{id:archived.id})).status,200);
+ sql.prepare('UPDATE office_work SET created_at=? WHERE id IN (?,?)').run('2001-01-01T00:00:00Z',old.id,archived.id);
+ for(let i=0;i<28;i++){
+  const j={...old,id:'JOB-'+crypto.randomUUID(),title:'Fixture '+i};
+  assert.equal((await api('/api/office/job',j)).status,200);
+  assert.equal((await api('/api/office/cancel',{id:j.id})).status,200);
+ }
+ const get=async(path)=>await (await worker.fetch(req(path,{headers:browserAuth}),env)).json();
+ const list=await get('/api/office');
+ assert(list.jobs.some(j=>j.id===old.id&&j.stage==='draft'));assert(!list.jobs.some(j=>j.id===archived.id));
+ const exact=await get('/api/office?job='+archived.id);
+ assert(exact.jobs.some(j=>j.id===archived.id&&j.stage==='cancelled'));
+ assert((await callMCP('claim_office_job',{id:old.id})).result.isError);
+ for(const path of ['/executive.js','/cockpit.js','/watch.js'])assert.match(await (await worker.fetch(req(path))).text(),/data-open-job/);
+ console.log('Repair: report aliases and per-source timestamps, older drafts, exact job links, untouched approval gates passed.');
 }

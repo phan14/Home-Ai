@@ -18,6 +18,15 @@ async function officeList(db,kind,status=null,limit=25){
  const rows=status?await db.prepare('SELECT * FROM office_work WHERE kind=? AND status=? ORDER BY created_at DESC LIMIT ?').bind(kind,status,limit).all():await db.prepare('SELECT * FROM office_work WHERE kind=? ORDER BY created_at DESC LIMIT ?').bind(kind,limit).all();
  return (rows.results||[]).map(parseOfficeRow);
 }
+// Owner view keeps work awaiting decisions ahead of completed work.
+async function officeOwnerJobs(db,target){
+ const pending=(await db.prepare("SELECT * FROM office_work WHERE kind='job' AND status='queued' ORDER BY CASE workflow_stage WHEN 'draft' THEN 0 WHEN 'review' THEN 1 ELSE 2 END,CASE priority WHEN 'urgent' THEN 0 ELSE 1 END,created_at ASC LIMIT 100").bind().all()).results||[];
+ const recent=await officeList(db,'job',null,25);
+ const jobs=new Map(pending.map(row=>[row.id,parseOfficeRow(row)]));
+ for(const job of recent)if(!jobs.has(job.id))jobs.set(job.id,job);
+ if(JOB_RE.test(target||'')&&!jobs.has(target)){const item=await officeGet(db,target);if(item?.kind==='job')jobs.set(item.id,item)}
+ return [...jobs.values()];
+}
 async function officeGet(db,id){return parseOfficeRow(await db.prepare('SELECT * FROM office_work WHERE id=?').bind(id).first());}
 async function officeQueue(db){
  const rows=await db.prepare("SELECT * FROM office_work WHERE kind='job' AND status='queued' AND (workflow_stage IN ('','queued') OR (workflow_stage='processing' AND lease_until<=?)) ORDER BY CASE priority WHEN 'urgent' THEN 0 ELSE 1 END,created_at ASC LIMIT 10").bind(isoNow()).all();
@@ -157,7 +166,7 @@ async function handleOfficeAPI(request,env,url){
  if(!request.headers.get('oai-authenticated-user-id'))return json({error:'Cần đăng nhập để xem công việc.'},401);
  try{
   const db=requireDB(env);
-  if(request.method==='GET'&&url.pathname==='/api/office'){return json({status:'success',jobs:await officeList(db,'job'),paused:(await wsPause(db,request.headers.get('oai-authenticated-user-id'))).paused,reports:await officeList(db,'daily',null,14),serverTime:isoNow()});}
+  if(request.method==='GET'&&url.pathname==='/api/office'){return json({status:'success',jobs:await officeOwnerJobs(db,url.searchParams.get('job')),paused:(await wsPause(db,request.headers.get('oai-authenticated-user-id'))).paused,reports:await officeList(db,'daily',null,14),serverTime:isoNow()});}
   if(request.method!=='POST'||request.headers.get('origin')!==url.origin)fail('Yêu cầu không hợp lệ.',403);
   let b;try{const s=await request.text();if(s.length>6000)throw Error();b=JSON.parse(s)}catch{fail('Yêu cầu không hợp lệ.');}
   const job=url.pathname==='/api/office/job'?await officeCreateJob(db,b):url.pathname==='/api/office/cancel'?await officeCancel(db,b?.id):url.pathname==='/api/office/decision'?await officeDecision(db,b):fail('Không thấy chức năng.',404);

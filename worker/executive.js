@@ -2,13 +2,20 @@
 const EXEC_METRICS=[
  {key:'orders',label:'Mã đơn duy nhất',aliases:['Mã đơn duy nhất']},
  {key:'open',label:'Dòng chưa hoàn tất',aliases:['Dòng chưa hoàn tất']},
+ {key:'unclosed',label:'Chưa chốt (K)',aliases:['Chưa chốt (K)']},
+ {key:'undelivered',label:'Chưa có SL giao (S)',aliases:['Chưa có SL giao (S)']},
  {key:'near',label:'Hạn ≤ 3 ngày',aliases:['Hạn ≤ 3 ngày (không CN)','Hạn ≤ 3 ngày','Gần hạn (≤ 3 ngày)']},
  {key:'late',label:'Dòng báo trễ',aliases:['Dòng báo trễ','Dòng trễ hạn']},
- {key:'debt',label:'Công nợ còn lại (AE)',aliases:['Công nợ còn lại (AE)','Công nợ còn lại (cột AE)','Công nợ AE dương'],money:true},
- {key:'debtRows',label:'Dòng công nợ dương',aliases:['Dòng công nợ dương','Dòng còn công nợ','Công nợ AE dương']},
- {key:'revenue',label:'Doanh thu thực tế (W)',aliases:['Doanh thu thực tế (W)','Doanh thu thực tế (cột W)','Doanh thu thực tế W'],money:true},
- {key:'vat',label:'VAT chưa thấy khóa',aliases:['Dòng VAT chưa thấy khóa','Dòng VAT chưa khóa','AH chưa xuất']},
- {key:'difference',label:'Dòng giao khác số đặt',aliases:['Dòng giao khác số đặt']},
+ {key:'debt',label:'Công nợ còn lại (AE)',aliases:['Công nợ còn lại (AE)','Công nợ còn lại (cột AE)','Công nợ AE dương','Công nợ theo AE'],money:true},
+ {key:'debtRows',label:'Dòng công nợ dương',aliases:['Dòng công nợ dương','Dòng còn công nợ','Công nợ AE dương','Dòng AE dương']},
+ {key:'revenue',label:'Doanh thu thực tế (W)',aliases:['Doanh thu thực tế (W)','Doanh thu thực tế (cột W)','Doanh thu thực tế W','Thành tiền thực tế (W)'],money:true},
+ {key:'vat',label:'VAT chưa thấy khóa',aliases:['Dòng VAT chưa thấy khóa','Dòng VAT chưa khóa','AH chưa xuất','AH ghi Chưa xuất']},
+ {key:'difference',label:'Dòng giao khác số đặt',aliases:['Dòng giao khác số đặt','Số dòng giao khác đặt']},
+ {key:'vatAmount',label:'VAT (X)',aliases:['VAT (X)'],money:true},
+ {key:'gross',label:'Tổng gồm VAT (Y)',aliases:['Tổng gồm VAT (Y)'],money:true},
+ {key:'deposit',label:'Cọc theo AD',aliases:['Cọc theo AD'],money:true},
+ {key:'deliveredDebt',label:'AE khi đã có SL giao',aliases:['AE khi đã có SL giao'],money:true},
+ {key:'depositReceipts',label:'Cọc có phiếu trong đối chiếu',aliases:['Cọc có phiếu trong đối chiếu'],money:true},
  {key:'inventory',label:'Dòng tồn kho',aliases:['Dòng tồn kho']},
  {key:'cost',label:'Bản ghi chi phí',aliases:['Bản ghi chi phí']}
 ];
@@ -29,10 +36,10 @@ function execMetrics(r){return EXEC_METRICS.map(m=>{
   value=parts?(m.key==='debt'?parts[1]:parts[2]):null;
  }
  if(val?.label==='AH chưa xuất')value=String(value).trim().match(/^([\d.]+)\s*đơn$/)?.[1]??null;
- return {key:m.key,label:val?.label==='AH chưa xuất'?'Mã đơn AH chưa xuất':m.label,sourceLabel:val?.label??null,value,number:execNumber(value,m.money)};
+ return {key:m.key,label:val?.label==='AH chưa xuất'?'Mã đơn AH chưa xuất':val?.label==='AH ghi Chưa xuất'?'AH ghi Chưa xuất':val?.label==='Công nợ theo AE'?'Công nợ theo AE':m.label,sourceLabel:val?.label??null,value,number:execNumber(value,m.money)};
 })}
 function execFresh(readAt,now){const t=Date.parse(readAt);return Number.isFinite(t)?(Date.parse(now)-t>24*3600e3?'stale':'recent'):'missing'}
-function execERP(row,now){const r=row?.result;if(!r)return null;return {id:row.id,readAt:r.sourceReadAt,updatedAt:row.updatedAt,freshness:execFresh(r.sourceReadAt,now),source:r.source,ranges:r.ranges,summary:r.summary,metrics:execMetrics(r)}}
+function execERP(row,now){const r=row?.result;if(!r)return null;return {id:row.id,readAt:r.sourceReadAt,updatedAt:row.updatedAt,freshness:execFresh(r.sourceReadAt,now),source:r.source,ranges:r.ranges,summary:r.summary,metrics:execMetrics(r).map(m=>({...m,readAt:m.sourceLabel?r.sourceReadAt:null,stale:execFresh(r.sourceReadAt,now)!=='recent'}))}}
 function execMarketing(row,now){
  const r=row?.result;if(!r)return null;
  return {id:row.id,updatedAt:row.updatedAt,summary:r.summary,channels:['arden','giatot','tiktok'].map(channel=>{

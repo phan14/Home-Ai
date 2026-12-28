@@ -2,6 +2,10 @@
 
 **Arden AI Office V30** là văn phòng 3D cho xưởng may với 17 vai trò AI. Chủ xưởng có thể giao việc, xem trạng thái và nghiệm thu kết quả. Kho mã này chứa ứng dụng, cấu trúc cơ sở dữ liệu và bộ kiểm thử. Dữ liệu ERP, hồ sơ khách hàng và kết nối của xưởng được giữ riêng.
 
+## Cập nhật V30.1
+
+Dashboard nhận diện đúng chỉ số tài chính và thời điểm đọc nguồn. Từ cảnh báo có thể mở thẳng đúng nhiệm vụ, kể cả nhiệm vụ cũ. Quá trình duyệt vẫn yêu cầu chủ xưởng xác nhận. Menu Vercel mở các mục Duyệt nhiệm vụ, Bảng điều hành và Sổ vận hành trong Office đã xác thực; dữ liệu thật không được sao chép lên Vercel.
+
 ## Vercel
 
 Trong Vercel, nhập kho `phan14/Home-Ai` vào đúng nhóm, chọn nhánh `main` và giữ thư mục gốc của kho. Dùng cấu hình có sẵn trong `vercel.json`. Lệnh `npm run build:vercel` tạo trang công khai trong `web/`. Chạy `npm run test:vercel` để kiểm tra.

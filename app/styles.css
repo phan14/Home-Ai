@@ -455,3 +455,5 @@
  #page-tasks .task-mode,.task-preview .task-mode{justify-self:start}
  #page-tasks .task-row .status-pill,.task-preview .task-row .status-pill{font-size:13px}
 }
+
+.ex-setup{border-top:1px solid var(--line,#dce3eb);padding-top:12px;margin-top:12px}.ex-setup-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.work-job:focus{outline:2px solid #2563eb;outline-offset:3px}.ex-kpi strong,.cp-metric strong{overflow-wrap:anywhere}

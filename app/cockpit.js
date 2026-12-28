@@ -45,8 +45,10 @@ function renderMetrics(){
  ['Dòng đang mở',m?.openRows,'Không đồng nghĩa chưa thanh toán'],
  ['Qua ngày hẹn',m?.pastDueRows,'Chưa xác nhận giao trễ'],
  ['Sát hạn',m?.nearRows,'Trong 3 ngày làm việc'],
- ['Công nợ AE dương',metric('debt')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true],
- ['Doanh thu thực tế W',metric('revenue')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true]
+ ['Công nợ theo AE',metric('debt')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true],
+ ['Doanh thu thực tế W',metric('revenue')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true],
+ ['Cọc theo AD',metric('deposit')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true],
+ ['Tổng gồm VAT (Y)',metric('gross')?.number,financial?'ERP tài chính · '+stamp(financial):'Chưa có báo cáo',true]
  ];
  $('cpMetrics').innerHTML=data.map(([label,value,note,currency])=>'<article class="panel cp-metric"><span>'+esc(label)+'</span><strong>'+esc(currency?money(value):num(value))+'</strong><small>'+esc(note)+(!currency&&!fresh?' · Chưa xác minh mới':currency&&e?.freshness==='stale'?' · Nguồn cũ':'')+'</small></article>').join('');
 }
@@ -64,7 +66,7 @@ function renderInbox(){
  $('cpInbox').innerHTML='<div class="cp-inbox-summary">'+stats.map(([name,v,page])=>'<button data-page="'+page+'"><b>'+esc(name)+'</b><small>'+esc(count(v,'draft'))+' chờ duyệt · '+esc(count(v,'review'))+' chờ nghiệm thu</small></button>').join('')+'<button data-page="control"><b>Điều hành xưởng</b><small>'+esc(control?.waiting??'—')+' việc đang chờ AI hoặc nghiệm thu</small></button></div>'+
  (ws?.pause?.paused?'<div class="cp-inbox-row"><b>AI đang tạm dừng nhận việc</b><button class="button outline" data-ws-link="audit">Xem quyền AI</button></div>':'')+
  [['lesson','Kinh nghiệm theo mã mẫu','memory'],['need','Định mức theo đơn','supply'],['supplier','Báo giá nhà cung cấp','supply']].filter(([kind])=>ws?.byKind?.[kind]>0).map(([kind,label,tab])=>'<div class="cp-inbox-row"><div><b>'+label+'</b><small>'+num(ws.byKind[kind])+' hồ sơ chờ duyệt</small></div><button class="button outline" data-ws-link="'+tab+'">Xem hồ sơ</button></div>').join('')+
- (pending.length?[...pending].sort((a,b)=>Number(b.priority==='urgent')-Number(a.priority==='urgent')).slice(0,8).map(j=>'<div class="cp-inbox-row"><div><b>'+esc(j.title)+'</b><small>'+esc(j.stage==='draft'?'Chờ duyệt':'Chờ nghiệm thu')+' · '+esc(j.page==='work'?roleName(j.role):'Marketing')+'</small></div><button class="button outline" data-page="'+(j.page==='work'?'work':'marketing')+'" data-ex-filter="'+(j.stage==='draft'?'draft':'review')+'">Mở hàng đợi</button></div>').join(''):empty('Không có việc ERP/Marketing chờ quyết định trong hàng đợi.'))+
+ (pending.length?[...pending].sort((a,b)=>Number(b.priority==='urgent')-Number(a.priority==='urgent')).slice(0,8).map(j=>'<div class="cp-inbox-row"><div><b>'+esc(j.title)+'</b><small>'+esc(j.stage==='draft'?'Chờ duyệt':'Chờ nghiệm thu')+' · '+esc(j.page==='work'?roleName(j.role):'Marketing')+'</small></div><button class="button outline" data-page="'+(j.page==='work'?'work':'marketing')+'" '+(j.page==='work'?'data-open-job="'+esc(j.id)+'"':'data-ex-filter="'+(j.stage==='draft'?'draft':'review')+'"')+'>Xem nhiệm vụ</button></div>').join(''):empty('Không có việc ERP/Marketing chờ quyết định trong hàng đợi.'))+
  (pending.length>8?'<p class="cp-muted">Hiển thị 8 việc đầu. Mở hàng đợi để xem tất cả.</p>':'');
 }
 function renderOrders(){
